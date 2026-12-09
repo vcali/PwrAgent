@@ -1430,7 +1430,11 @@ describe("Tangerine Terminal theme contract", () => {
     const pickerReactionRule = extractRuleBody(css, ".reaction-picker__option");
 
     expect(threadReactionRule).toContain("font-size: 16px;");
-    expect(pickerReactionRule).toContain("font-size: 16px;");
+    // The picker is a menu, so it follows the interface text size; at md the
+    // offset is 0px and both emoji draw at 16px.
+    expect(pickerReactionRule).toContain(
+      "font-size: calc(16px + var(--menu-text-offset));",
+    );
     expect(threadReactionRule).toContain("font-variant-emoji: emoji;");
     expect(pickerReactionRule).toContain("font-variant-emoji: emoji;");
   });
@@ -2023,7 +2027,9 @@ describe("Tangerine Terminal theme contract", () => {
     expect(directoryOptionRule).toContain(
       "grid-template-columns: minmax(0, 160px) minmax(0, 1fr);",
     );
-    expect(directoryOptionRule).toContain("min-height: 38px;");
+    expect(directoryOptionRule).toContain(
+      "min-height: calc(38px + var(--menu-row-offset));",
+    );
     expect(directoryMetaRule).toContain("text-align: right;");
     expect(directoryMetaRule).toContain("white-space: nowrap;");
   });
