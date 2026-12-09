@@ -216,7 +216,7 @@ describe("permission request handler", () => {
 });
 
 /*
- * The rule behind Settings → Fonts: the app's own top-level renderer
+ * The rule behind Settings → Appearance: the app's own top-level renderer
  * document may list installed fonts with `queryLocalFonts()`, and nothing
  * else may. Electron asks the check handler first, and Chromium rejects the
  * call outright when the check says no, so the check and the request must
