@@ -29,7 +29,10 @@ import type {
   SetMcpConnectionEnabledRequest,
   WorktreeSnapshotSummary,
 } from "@pwragent/shared";
-import { GIT_LFS_UNAVAILABLE_REASON } from "@pwragent/shared";
+import {
+  DESKTOP_APPEARANCE_FONTS_DEFAULT,
+  GIT_LFS_UNAVAILABLE_REASON,
+} from "@pwragent/shared";
 import type { DesktopApi } from "../../../lib/desktop-api";
 import { chooseSelectOption, selectOptionLabels } from "../../../test/select";
 import {
@@ -727,6 +730,7 @@ describe("SettingsScreen color themes", () => {
         sidebarTextSize: "md",
         transcriptTextSize: "md",
         calmMotion: false,
+        fonts: { ...DESKTOP_APPEARANCE_FONTS_DEFAULT },
         resolvedTheme: "dark",
       },
       setTheme: vi.fn(),
@@ -736,6 +740,7 @@ describe("SettingsScreen color themes", () => {
       setSidebarTextSize: vi.fn(),
       setTranscriptTextSize: vi.fn(),
       setCalmMotion: vi.fn(),
+      setFonts: vi.fn(),
       setAppearance: vi.fn(),
     };
     render(
@@ -785,6 +790,7 @@ describe("SettingsScreen color themes", () => {
         sidebarTextSize: "md",
         transcriptTextSize: "md",
         calmMotion: false,
+        fonts: { ...DESKTOP_APPEARANCE_FONTS_DEFAULT },
         resolvedTheme: "dark",
       },
       setTheme: vi.fn(),
@@ -794,6 +800,7 @@ describe("SettingsScreen color themes", () => {
       setSidebarTextSize: vi.fn(),
       setTranscriptTextSize: vi.fn(),
       setCalmMotion: vi.fn(),
+      setFonts: vi.fn(),
       setAppearance: vi.fn(),
     };
     render(
@@ -1705,6 +1712,7 @@ describe("SettingsScreen", () => {
         sidebarTextSize: "md",
         transcriptTextSize: "md",
         calmMotion: false,
+        fonts: { ...DESKTOP_APPEARANCE_FONTS_DEFAULT },
         resolvedTheme: "dark",
       },
       setTheme: vi.fn(),
@@ -1714,6 +1722,7 @@ describe("SettingsScreen", () => {
       setSidebarTextSize: vi.fn(),
       setTranscriptTextSize: vi.fn(),
       setCalmMotion: vi.fn(),
+      setFonts: vi.fn(),
       setAppearance: vi.fn(),
     };
     const settings = createSettingsState();
@@ -1748,6 +1757,7 @@ describe("SettingsScreen", () => {
         sidebarTextSize: "md",
         transcriptTextSize: "md",
         calmMotion: false,
+        fonts: { ...DESKTOP_APPEARANCE_FONTS_DEFAULT },
         resolvedTheme: "dark",
       },
       setTheme: vi.fn(),
@@ -1757,6 +1767,7 @@ describe("SettingsScreen", () => {
       setSidebarTextSize: vi.fn(),
       setTranscriptTextSize: vi.fn(),
       setCalmMotion: vi.fn(),
+      setFonts: vi.fn(),
       setAppearance: vi.fn(),
     };
     const settings = createSettingsState();
@@ -1790,6 +1801,7 @@ describe("SettingsScreen", () => {
         sidebarTextSize: "md",
         transcriptTextSize: "md",
         calmMotion: false,
+        fonts: { ...DESKTOP_APPEARANCE_FONTS_DEFAULT },
         resolvedTheme: "dark",
       },
       setTheme: vi.fn(),
@@ -1799,6 +1811,7 @@ describe("SettingsScreen", () => {
       setSidebarTextSize: vi.fn(),
       setTranscriptTextSize: vi.fn(),
       setCalmMotion: vi.fn(),
+      setFonts: vi.fn(),
       setAppearance: vi.fn(),
     };
     render(

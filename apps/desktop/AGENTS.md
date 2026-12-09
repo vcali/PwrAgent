@@ -1666,7 +1666,7 @@ budget is a record of what a path costs, not permission for it to cost that.
   `webPreferences.additionalArguments` → preload
   `contextBridge.exposeInMainWorld("__pwragentAppearance", …)` → inline
   `<script>` in `src/renderer/index.html` sets `<html data-theme/data-density>`
-  before any React code runs. The renderer's `useAppearance` hook adopts
+  (and the operator font markers and properties) before any React code runs. The renderer's `useAppearance` hook adopts
   the snapshot value when it arrives over IPC and writes changes back via
   `writeSettingsConfig({ general: { appearance: { theme, density } } })`.
   The hook lifts to `App.tsx` and threads the controller down — instantiate

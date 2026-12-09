@@ -1,3 +1,5 @@
+import { installedFontFamilies } from "./local-fonts";
+
 /**
  * Shell prompts (powerlevel10k, starship, oh-my-posh) draw their icons and
  * segment separators from Nerd Font private-use codepoints. The bundled
@@ -6,20 +8,15 @@
  * prompt that renders in the operator's own terminal drew tofu boxes here.
  *
  * Anyone running such a prompt already has a Nerd Font installed for it, so
- * the terminal finds one with the Local Font Access API and names it in its
- * font stack as a fallback. It goes after the stack's named families, so
- * Geist Mono still draws every glyph it has and sets the cell size; the Nerd
- * Font only supplies what nothing before it can.
+ * the terminal finds one among the installed fonts (`local-fonts.ts`) and
+ * names it in its font stack as a fallback. It goes after the stack's named
+ * families, so Geist Mono still draws every glyph it has and sets the cell
+ * size; the Nerd Font only supplies what nothing before it can.
  *
- * `queryLocalFonts()` took 1.5s with 600 faces installed, so it runs once
- * per window, never blocks a terminal from opening, and is shared by every
+ * The installed-font list takes seconds on a machine with many faces, so it
+ * never blocks a terminal from opening, and the pick is shared by every
  * terminal after the first.
  */
-
-type LocalFontData = { family: string };
-type LocalFontWindow = Window & {
-  queryLocalFonts?: () => Promise<LocalFontData[]>;
-};
 
 let discovery: Promise<string | undefined> | undefined;
 let discovered: string | undefined;
@@ -30,23 +27,11 @@ export function discoveredNerdFontFamily(): string | undefined {
 }
 
 export function discoverNerdFontFamily(): Promise<string | undefined> {
-  discovery ??= queryNerdFontFamily().then((family) => {
-    discovered = family;
-    return family;
+  discovery ??= installedFontFamilies().then((families) => {
+    discovered = families ? pickNerdFontFamily(families) : undefined;
+    return discovered;
   });
   return discovery;
-}
-
-async function queryNerdFontFamily(): Promise<string | undefined> {
-  const target = window as LocalFontWindow;
-  if (typeof target.queryLocalFonts !== "function") return undefined;
-  try {
-    const fonts = await target.queryLocalFonts();
-    return pickNerdFontFamily(fonts.map((font) => font.family));
-  } catch {
-    // Denied, or not a secure context: the terminal keeps its stack.
-    return undefined;
-  }
 }
 
 /**

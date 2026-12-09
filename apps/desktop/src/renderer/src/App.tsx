@@ -61,6 +61,7 @@ import {
   type ThreadUsageLineRecord,
   type SetThreadToolIncidentNoticeRequest,
   type SubmitServerRequestRequest,
+  DESKTOP_APPEARANCE_FONTS_DEFAULT,
   DESKTOP_CONTEXT_MOON_STYLE_DEFAULT,
   resolveToolIncidentVisibility,
   SUBTHREAD_LAUNCHPAD_KEY_PREFIX,
@@ -438,6 +439,9 @@ export function App() {
         transcriptTextSize:
           settings.snapshot.general.appearance.transcriptTextSize.value,
         calmMotion: settings.snapshot.general.appearance.calmMotion.value,
+        fonts:
+          settings.snapshot.general.appearance.fonts?.value
+          ?? DESKTOP_APPEARANCE_FONTS_DEFAULT,
       }
       : undefined,
     writeConfig: settings.writeConfig,

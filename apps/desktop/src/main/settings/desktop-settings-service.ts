@@ -31,6 +31,7 @@ import type {
   DesktopAppearanceTheme,
   DesktopTextSize,
   DesktopContextMoonStyle,
+  DesktopAppearanceFonts,
   DesktopSpendAlertPolicy,
   DesktopToolOutputAlertPolicy,
   DesktopApplicationsSnapshot,
@@ -96,6 +97,7 @@ import {
   DESKTOP_LIGHT_THEME_DEFAULT,
   DESKTOP_APPEARANCE_THEME_DEFAULT,
   DESKTOP_TEXT_SIZE_DEFAULT,
+  DESKTOP_APPEARANCE_FONTS_DEFAULT,
   DESKTOP_CONTEXT_MOON_STYLE_DEFAULT,
   DESKTOP_SPEND_ALERT_POLICY_DEFAULT,
   DESKTOP_TOOL_OUTPUT_ALERT_POLICY_DEFAULT,
@@ -390,6 +392,7 @@ type DesktopSettingsServiceOptions = {
     sidebarTextSize: DesktopTextSize;
     transcriptTextSize: DesktopTextSize;
     calmMotion: boolean;
+    fonts: DesktopAppearanceFonts;
   }) => void;
   onManagedCodexRuntimeSwitchComplete?: () => void;
   /**
@@ -1193,6 +1196,9 @@ export class DesktopSettingsService {
           ),
           contextMoon: this.resolveContextMoonStyle(
             config.general?.appearance?.contextMoon,
+          ),
+          fonts: this.resolveAppearanceFonts(
+            config.general?.appearance?.fonts,
           ),
         },
         codexProfileModel: this.resolveCodexProfileModel(
@@ -2561,7 +2567,8 @@ export class DesktopSettingsService {
         || appearancePatch.density !== undefined
         || appearancePatch.sidebarTextSize !== undefined
         || appearancePatch.transcriptTextSize !== undefined
-        || appearancePatch.calmMotion !== undefined)
+        || appearancePatch.calmMotion !== undefined
+        || appearancePatch.fonts !== undefined)
     ) {
       const next = update.values.general?.appearance;
       this.options.onAppearanceChange?.({
@@ -2574,6 +2581,7 @@ export class DesktopSettingsService {
         transcriptTextSize:
           next?.transcriptTextSize ?? DESKTOP_TEXT_SIZE_DEFAULT,
         calmMotion: next?.calmMotion ?? false,
+        fonts: { ...DESKTOP_APPEARANCE_FONTS_DEFAULT, ...next?.fonts },
       });
     }
     // Any successful write notifies generic listeners so main-process services
@@ -4339,6 +4347,15 @@ export class DesktopSettingsService {
   ): DesktopSettingsValue<DesktopTextSize> {
     return {
       value: configValue ?? DESKTOP_TEXT_SIZE_DEFAULT,
+      source: configValue === undefined ? "default" : "config",
+    };
+  }
+
+  private resolveAppearanceFonts(
+    configValue: Partial<DesktopAppearanceFonts> | undefined,
+  ): DesktopSettingsValue<DesktopAppearanceFonts> {
+    return {
+      value: { ...DESKTOP_APPEARANCE_FONTS_DEFAULT, ...configValue },
       source: configValue === undefined ? "default" : "config",
     };
   }
