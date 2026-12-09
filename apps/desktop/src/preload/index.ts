@@ -303,11 +303,13 @@ import {
   DESKTOP_UI_LAYOUT_DEFAULTS,
   DESKTOP_DARK_THEME_DEFAULT,
   DESKTOP_LIGHT_THEME_DEFAULT,
+  DESKTOP_APPEARANCE_FONTS_DEFAULT,
   DESKTOP_TEXT_SIZE_DEFAULT,
   isDesktopAppearanceDensity,
   isDesktopDarkTheme,
   isDesktopLightTheme,
   isDesktopTextSize,
+  normalizeDesktopAppearanceFonts,
 } from "@pwragent/shared/contracts/settings";
 import { normalizeNavigationResumeState } from "@pwragent/shared/navigation-resume-state";
 import type {
@@ -585,6 +587,7 @@ import type {
 } from "@pwragent/shared/github-mcp";
 import type {
   DesktopAppearanceDensity,
+  DesktopAppearanceFonts,
   DesktopDarkTheme,
   DesktopLightTheme,
   DesktopAppearanceTheme,
@@ -4612,6 +4615,7 @@ const desktopApi = Object.freeze({
       sidebarTextSize: DesktopTextSize;
       transcriptTextSize: DesktopTextSize;
       calmMotion: boolean;
+      fonts: DesktopAppearanceFonts;
     }) => void,
   ): (() => void) => {
     const listener = (
@@ -4624,8 +4628,14 @@ const desktopApi = Object.freeze({
         sidebarTextSize: DesktopTextSize;
         transcriptTextSize: DesktopTextSize;
         calmMotion: boolean;
+        fonts?: unknown;
       },
-    ) => callback(payload);
+    ) => callback({
+      ...payload,
+      // The family reaches a CSS custom property, so it passes the shared
+      // gate here too, not only where main read it.
+      fonts: normalizeDesktopAppearanceFonts(payload.fonts),
+    });
     ipcRenderer.on(APPEARANCE_CHANGED_EVENT_CHANNEL, listener);
     return () => {
       ipcRenderer.off(APPEARANCE_CHANGED_EVENT_CHANNEL, listener);
@@ -4851,6 +4861,7 @@ function readBootstrapAppearance(): {
   sidebarTextSize: DesktopTextSize;
   transcriptTextSize: DesktopTextSize;
   calmMotion: boolean;
+  fonts: DesktopAppearanceFonts;
 } {
   for (const arg of process.argv) {
     if (!arg.startsWith(APPEARANCE_ARG_PREFIX)) continue;
@@ -4897,6 +4908,9 @@ function readBootstrapAppearance(): {
         sidebarTextSize,
         transcriptTextSize,
         calmMotion,
+        // The inline script quotes each family straight into CSS; the
+        // shared gate is what makes that safe.
+        fonts: normalizeDesktopAppearanceFonts(raw?.fonts),
       };
     } catch {
       break;
@@ -4910,6 +4924,7 @@ function readBootstrapAppearance(): {
     sidebarTextSize: DESKTOP_TEXT_SIZE_DEFAULT,
     transcriptTextSize: DESKTOP_TEXT_SIZE_DEFAULT,
     calmMotion: false,
+    fonts: { ...DESKTOP_APPEARANCE_FONTS_DEFAULT },
   };
 }
 const bootstrapAppearance = readBootstrapAppearance();
