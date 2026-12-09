@@ -368,6 +368,21 @@
   --editor-text-size: 14px;
   --editor-font-weight: 400;
 
+  /* Interface text size — the menu axis (Settings → General → Fonts →
+     Interface text size): menus, select lists, context menus and
+     popovers. Their sizes differ by role (a 10px eyebrow, a 13px item, a
+     14px picker row), so each keeps its tuned size and adds the offset:
+     `calc(12px + var(--menu-text-offset))`. "md" is 0px, which draws every
+     menu exactly as tuned; each notch moves every menu's text 1px. A row
+     height adds `--menu-row-offset` instead, which grows 2px a notch up:
+     a line box at line-height 1–2 grows at most 2px per pixel of text, so
+     a row that fits its text at "md" fits it at L and XL. Rows never
+     shrink: the shortest already sit at the 24px target-size floor
+     (WCAG 2.5.8, audited in a11y.spec.ts). Notches live in the TEXT SIZE
+     section; `menu-text-size-contract.test.ts` lists the families. */
+  --menu-text-offset: 0px;
+  --menu-row-offset: 0px;
+
   /* The two body weights a rule names outright. They are tokens, not
      numbers, because the interface weight (Settings → General → Fonts)
      has to reach every rule that holds its own regular or medium text —
@@ -1786,7 +1801,7 @@
 .pr-rollup-popover__eyebrow {
   flex: none;
   color: var(--text-muted);
-  font-size: 10px;
+  font-size: calc(10px + var(--menu-text-offset));
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -1795,7 +1810,7 @@
 .pr-rollup-popover__summary {
   overflow: hidden;
   color: var(--text-secondary);
-  font-size: 11px;
+  font-size: calc(11px + var(--menu-text-offset));
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -1908,9 +1923,9 @@
 .pr-rollup-popover__title {
   overflow: hidden;
   max-width: 100%;
-  font-size: 12px;
+  font-size: calc(12px + var(--menu-text-offset));
   font-weight: var(--font-weight-medium);
-  line-height: 18px;
+  line-height: calc(18px + var(--menu-text-offset));
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -1919,8 +1934,8 @@
   overflow: hidden;
   max-width: 100%;
   color: var(--text-muted);
-  font-size: 11px;
-  line-height: 14px;
+  font-size: calc(11px + var(--menu-text-offset));
+  line-height: calc(14px + var(--menu-text-offset));
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -1942,7 +1957,7 @@
   background: transparent;
   color: var(--text-secondary);
   font: inherit;
-  font-size: 12px;
+  font-size: calc(12px + var(--menu-text-offset));
   font-weight: var(--font-weight-medium);
   cursor: pointer;
 }
@@ -2033,6 +2048,27 @@
 
 :root[data-editor-text="xl"] {
   --editor-text-size: 16px;
+}
+
+/* Interface (menu) text-size notches — same contract: "md" carries no
+   attribute and both offsets are 0px on the bare :root. The control that
+   opens a menu belongs to its own surface and holds still. */
+:root[data-interface-text="xs"] {
+  --menu-text-offset: -2px;
+}
+
+:root[data-interface-text="sm"] {
+  --menu-text-offset: -1px;
+}
+
+:root[data-interface-text="lg"] {
+  --menu-text-offset: 1px;
+  --menu-row-offset: 2px;
+}
+
+:root[data-interface-text="xl"] {
+  --menu-text-offset: 2px;
+  --menu-row-offset: 4px;
 }
 
 /* =============================================================}
@@ -2397,14 +2433,14 @@ textarea,
 .new-thread-menu__item {
   width: 100%;
   display: block;
-  min-height: 36px;
+  min-height: calc(36px + var(--menu-row-offset));
   padding: 8px 10px;
   border: 0;
   border-radius: 6px;
   background: transparent;
   color: var(--text-primary);
   font: inherit;
-  font-size: 13px;
+  font-size: calc(13px + var(--menu-text-offset));
   text-align: left;
   cursor: pointer;
   white-space: nowrap;
@@ -2457,7 +2493,7 @@ textarea,
 .new-thread-menu__section-label {
   padding: 6px 10px 4px;
   color: var(--text-muted);
-  font-size: 11px;
+  font-size: calc(11px + var(--menu-text-offset));
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -2482,7 +2518,7 @@ textarea,
   display: grid;
   place-items: center;
   width: 28px;
-  min-height: 28px;
+  min-height: calc(28px + var(--menu-row-offset));
   padding: 0;
 }
 
@@ -2526,7 +2562,7 @@ textarea,
   margin-left: auto;
   padding-left: 8px;
   color: var(--text-muted);
-  font-size: 11px;
+  font-size: calc(11px + var(--menu-text-offset));
 }
 
 /* macOS floats the traffic lights over the cluster's left. Match the sidebar
@@ -2722,7 +2758,7 @@ textarea,
   border: 0;
   background: transparent;
   color: var(--text-secondary);
-  font-size: 12.5px;
+  font-size: calc(12.5px + var(--menu-text-offset));
   font-weight: var(--font-weight-medium);
   letter-spacing: -0.005em;
   padding: 5px 9px;
@@ -3976,13 +4012,13 @@ textarea,
 
 .messaging-status-popover__title {
   color: var(--text-primary);
-  font: 700 13px/1.2 var(--font-sans, sans-serif);
+  font: 700 calc(13px + var(--menu-text-offset))/1.2 var(--font-sans, sans-serif);
 }
 
 .messaging-status-popover__summary {
   margin-top: 4px;
   color: var(--text-muted);
-  font: var(--font-weight-medium) 11px/1.3 var(--font-sans, sans-serif);
+  font: var(--font-weight-medium) calc(11px + var(--menu-text-offset))/1.3 var(--font-sans, sans-serif);
 }
 
 .messaging-status-popover__head-actions {
@@ -4051,13 +4087,13 @@ textarea,
 
 .messaging-status-popover__row-title {
   color: var(--text-primary);
-  font: 650 12px/1.25 var(--font-sans, sans-serif);
+  font: 650 calc(12px + var(--menu-text-offset))/1.25 var(--font-sans, sans-serif);
 }
 
 .messaging-status-popover__row-sub {
   margin-top: 2px;
   color: var(--text-muted);
-  font: var(--font-weight-medium) 11px/1.35 var(--font-sans, sans-serif);
+  font: var(--font-weight-medium) calc(11px + var(--menu-text-offset))/1.35 var(--font-sans, sans-serif);
   /* The subline can be an account URL (a Feishu tenant), which has no space
      to wrap at; without this it ran out of the popover. */
   overflow-wrap: anywhere;
@@ -4069,7 +4105,7 @@ textarea,
   gap: 2px;
   margin-top: 6px;
   color: var(--text-secondary);
-  font: var(--font-weight-medium) 11px/1.35 var(--font-sans, sans-serif);
+  font: var(--font-weight-medium) calc(11px + var(--menu-text-offset))/1.35 var(--font-sans, sans-serif);
   overflow-wrap: anywhere;
 }
 
@@ -4083,7 +4119,7 @@ textarea,
 
 .messaging-status-popover__state {
   color: var(--text-muted);
-  font: 700 10px/1 var(--font-sans, sans-serif);
+  font: 700 calc(10px + var(--menu-text-offset))/1 var(--font-sans, sans-serif);
   text-transform: uppercase;
 }
 
@@ -4100,9 +4136,9 @@ textarea,
 }
 
 .messaging-status-popover__platform-switch {
-  height: 24px;
+  height: calc(24px + var(--menu-row-offset));
   padding-right: 8px;
-  font-size: 10px;
+  font-size: calc(10px + var(--menu-text-offset));
 }
 
 .messaging-status-popover__activity {
@@ -4112,7 +4148,7 @@ textarea,
   background: transparent;
   color: var(--accent);
   cursor: pointer;
-  font: 700 12px/1.2 var(--font-sans, sans-serif);
+  font: 700 calc(12px + var(--menu-text-offset))/1.2 var(--font-sans, sans-serif);
   text-align: center;
 }
 
@@ -4130,7 +4166,7 @@ textarea,
 .messaging-status-popover__error {
   margin: 8px 8px 0;
   color: var(--status-error);
-  font: 600 11px/1.35 var(--font-sans, sans-serif);
+  font: 600 calc(11px + var(--menu-text-offset))/1.35 var(--font-sans, sans-serif);
 }
 
 /* Binding chip menu — small popover anchored to the chip wrap. The
@@ -4171,7 +4207,7 @@ textarea,
   border-radius: 6px;
   background: transparent;
   color: var(--text-primary);
-  font-size: 12px;
+  font-size: calc(12px + var(--menu-text-offset));
   font-weight: 600;
   text-align: left;
   cursor: pointer;
@@ -4185,7 +4221,7 @@ textarea,
 .thread-row__chip-menu-hint {
   margin: 4px 6px 2px;
   color: var(--text-muted);
-  font-size: 11px;
+  font-size: calc(11px + var(--menu-text-offset));
   line-height: 1.4;
 }
 
@@ -5752,13 +5788,13 @@ textarea,
 }
 
 .sidebar__menu-item-title {
-  font-size: 13px;
+  font-size: calc(13px + var(--menu-text-offset));
   font-weight: 600;
 }
 
 .sidebar__menu-item-detail {
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: calc(12px + var(--menu-text-offset));
   line-height: 1.35;
 }
 
@@ -9282,7 +9318,7 @@ button.stack-display__thread,
   display: flex;
   align-items: center;
   gap: 6px;
-  height: 36px;
+  height: calc(36px + var(--menu-row-offset));
   padding: 0 8px 0 10px;
   border-bottom: 1px solid var(--border-subtle);
 }
@@ -9306,7 +9342,7 @@ button.stack-display__thread,
   border: none;
   background: transparent;
   color: var(--text-primary);
-  font-size: 13px;
+  font-size: calc(13px + var(--menu-text-offset));
   line-height: 1;
   font-family: var(--font-sans);
   outline: none;
@@ -9360,7 +9396,7 @@ button.stack-display__thread,
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 26px;
+  height: calc(26px + var(--menu-row-offset));
   padding: 0;
   border: 1px solid transparent;
   border-radius: 6px;
@@ -9410,7 +9446,7 @@ button.stack-display__thread,
 .reaction-picker__section-label {
   padding: 0 2px;
   color: var(--text-secondary);
-  font-size: 11px;
+  font-size: calc(11px + var(--menu-text-offset));
   font-weight: 600;
   line-height: 1.2;
 }
@@ -9426,13 +9462,13 @@ button.stack-display__thread,
   align-items: center;
   justify-content: center;
   width: 100%;
-  height: 32px;
+  height: calc(32px + var(--menu-row-offset));
   padding: 0;
   border: 1px solid transparent;
   border-radius: 6px;
   background: transparent;
   color: var(--text-primary);
-  font-size: 16px;
+  font-size: calc(16px + var(--menu-text-offset));
   line-height: 1;
   /* Pair with .thread-row__chip--reaction so the row chip matches the picker
      option's rendering for ambiguous symbol-block codepoints. */
@@ -9467,14 +9503,14 @@ button.stack-display__thread,
   justify-content: center;
   min-height: 96px;
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: calc(12px + var(--menu-text-offset));
 }
 
 .reaction-picker__footer {
   display: flex;
   align-items: center;
   gap: 6px;
-  height: 30px;
+  height: calc(30px + var(--menu-row-offset));
   padding: 0 10px;
   border-top: 1px solid var(--border-subtle);
   background: var(--bg-panel);
@@ -9482,7 +9518,7 @@ button.stack-display__thread,
 
 .reaction-picker__preview-emoji {
   flex: 0 0 auto;
-  font-size: 16px;
+  font-size: calc(16px + var(--menu-text-offset));
   line-height: 1;
   font-variant-emoji: emoji;
 }
@@ -9492,7 +9528,7 @@ button.stack-display__thread,
   min-width: 0;
   overflow: hidden;
   color: var(--text-primary);
-  font-size: 12px;
+  font-size: calc(12px + var(--menu-text-offset));
   font-weight: var(--font-weight-medium);
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -9503,7 +9539,7 @@ button.stack-display__thread,
   max-width: 112px;
   overflow: hidden;
   color: var(--text-secondary);
-  font-size: 11px;
+  font-size: calc(11px + var(--menu-text-offset));
   font-family: var(--font-mono);
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -9511,7 +9547,7 @@ button.stack-display__thread,
 
 .reaction-picker__footer-hint {
   color: var(--text-secondary);
-  font-size: 11px;
+  font-size: calc(11px + var(--menu-text-offset));
 }
 
 /* Title line — a sibling of the open-thread overlay since the
@@ -13947,16 +13983,16 @@ button.stack-display__thread,
 .thread-context-menu button {
   display: flex;
   width: 100%;
-  min-height: 24px;
+  min-height: calc(24px + var(--menu-row-offset));
   align-items: center;
   padding: 4px 8px;
   border: 0;
   border-radius: 4px;
   background: transparent;
   color: var(--text-primary);
-  font-size: 13px;
+  font-size: calc(13px + var(--menu-text-offset));
   font-weight: var(--font-weight-regular);
-  line-height: 16px;
+  line-height: calc(16px + var(--menu-text-offset));
   text-align: left;
 }
 
@@ -13983,7 +14019,7 @@ button.stack-display__thread,
 }
 
 .thread-context-menu .thread-context-menu__button--stacked {
-  min-height: 36px;
+  min-height: calc(36px + var(--menu-row-offset));
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
@@ -13993,9 +14029,9 @@ button.stack-display__thread,
 
 .thread-context-menu__item-detail {
   color: var(--text-muted);
-  font-size: 11px;
+  font-size: calc(11px + var(--menu-text-offset));
   font-weight: var(--font-weight-regular);
-  line-height: 14px;
+  line-height: calc(14px + var(--menu-text-offset));
 }
 
 .thread-context-menu button:hover:not(:disabled) .thread-context-menu__item-detail,
@@ -14031,7 +14067,7 @@ button.stack-display__thread,
   margin-left: auto;
   padding-left: 20px;
   color: var(--text-muted);
-  font-size: 12px;
+  font-size: calc(12px + var(--menu-text-offset));
   font-weight: var(--font-weight-regular);
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.02em;
@@ -14056,7 +14092,7 @@ button.stack-display__thread,
   margin-left: auto;
   padding-left: 20px;
   color: var(--text-muted);
-  font-size: 12px;
+  font-size: calc(12px + var(--menu-text-offset));
   font-weight: var(--font-weight-regular);
   font-variant-numeric: tabular-nums;
 }
@@ -14069,7 +14105,7 @@ button.stack-display__thread,
 /* A run attempt, set in the PR chip's own face. */
 .thread-context-menu__aside--mono {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: calc(11px + var(--menu-text-offset));
 }
 
 /* Checkable items (Pinned, Keep at Top). The labels never change; the box
@@ -14128,7 +14164,7 @@ button.stack-display__thread,
   margin-left: auto;
   padding-left: 20px;
   color: var(--text-muted);
-  font-size: 14px;
+  font-size: calc(14px + var(--menu-text-offset));
   font-weight: var(--font-weight-regular);
 }
 
@@ -14183,7 +14219,7 @@ button.stack-display__thread,
   min-width: 44px;
   color: var(--text-secondary);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: calc(11px + var(--menu-text-offset));
 }
 
 .thread-context-menu__pr-title {
@@ -14201,14 +14237,14 @@ button.stack-display__thread,
    inside the context menu. Its dot, name and state reuse that list's own
    classes, so the two read as one family. */
 .thread-context-menu .thread-context-menu__machine {
-  min-height: 28px;
+  min-height: calc(28px + var(--menu-row-offset));
   gap: 8px;
   font-weight: var(--font-weight-regular);
 }
 
 /* A machine row that names the branch a new worktree there starts from. */
 .thread-context-menu .thread-context-menu__machine--detailed {
-  min-height: 36px;
+  min-height: calc(36px + var(--menu-row-offset));
   padding-block: 3px;
 }
 
@@ -17254,7 +17290,7 @@ button.stack-display__thread,
   color: var(--text-primary);
   cursor: pointer;
   font: inherit;
-  font-size: 12px;
+  font-size: calc(12px + var(--menu-text-offset));
   text-align: left;
 }
 
@@ -21282,7 +21318,7 @@ button.stack-display__thread,
   box-shadow: 0 12px 28px var(--shadow-tint-soft);
   color: var(--text-primary);
   font-family: var(--font-sans);
-  font-size: 13px;
+  font-size: calc(13px + var(--menu-text-offset));
   font-weight: var(--font-weight-regular);
   line-height: 1.35;
 }
@@ -21294,7 +21330,7 @@ button.stack-display__thread,
   display: flex;
   align-items: flex-start;
   gap: 8px;
-  min-height: 28px;
+  min-height: calc(28px + var(--menu-row-offset));
   padding: 5px 10px 5px 6px;
   border-radius: 4px;
   cursor: pointer;
@@ -21346,7 +21382,7 @@ button.stack-display__thread,
 .select-option__description {
   min-width: 0;
   color: var(--text-muted);
-  font-size: 11.5px;
+  font-size: calc(11.5px + var(--menu-text-offset));
   overflow-wrap: anywhere;
 }
 
@@ -21364,7 +21400,7 @@ button.stack-display__thread,
   padding: 8px 10px 3px 6px;
   color: var(--text-muted);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: calc(10px + var(--menu-text-offset));
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
@@ -29347,7 +29383,7 @@ button.stack-display__thread,
   border-radius: 5px;
   background: transparent;
   color: var(--text-primary);
-  font-size: 11px;
+  font-size: calc(11px + var(--menu-text-offset));
   text-align: left;
   white-space: nowrap;
   cursor: pointer;
@@ -31483,7 +31519,7 @@ button.stack-display__thread,
   gap: 5px;
   min-width: 0;
   overflow: hidden;
-  font-size: 11px;
+  font-size: calc(11px + var(--menu-text-offset));
   font-weight: 600;
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -31494,7 +31530,7 @@ button.stack-display__thread,
 .compact-composer__mention-meta {
   overflow: hidden;
   color: var(--text-muted);
-  font-size: 10px;
+  font-size: calc(10px + var(--menu-text-offset));
   white-space: nowrap;
   text-overflow: ellipsis;
 }
@@ -31515,7 +31551,7 @@ button.stack-display__thread,
 
 .compact-composer__mention-emoji {
   flex: none;
-  font-size: 14px;
+  font-size: calc(14px + var(--menu-text-offset));
   line-height: 1;
 }
 
@@ -31570,13 +31606,13 @@ button.stack-display__thread,
   flex: 0 0 auto;
   align-items: center;
   gap: 8px;
-  min-height: 28px;
+  min-height: calc(28px + var(--menu-row-offset));
   padding: 5px 8px;
   border: none;
   border-radius: 5px;
   background: transparent;
   color: var(--text-primary);
-  font-size: 11px;
+  font-size: calc(11px + var(--menu-text-offset));
   text-align: left;
   cursor: pointer;
 }
@@ -31618,7 +31654,7 @@ button.stack-display__thread,
   min-width: 0;
   overflow: hidden;
   color: var(--text-muted);
-  font-size: 10px;
+  font-size: calc(10px + var(--menu-text-offset));
   white-space: nowrap;
   text-overflow: ellipsis;
 }
@@ -31633,7 +31669,7 @@ button.stack-display__thread,
   flex: 0 0 12px;
   width: 12px;
   color: var(--accent-bright);
-  font-size: 10px;
+  font-size: calc(10px + var(--menu-text-offset));
   text-align: center;
 }
 
@@ -31641,7 +31677,7 @@ button.stack-display__thread,
   flex: 0 0 auto;
   padding: 5px 8px 3px;
   color: var(--text-muted);
-  font-size: 9px;
+  font-size: calc(9px + var(--menu-text-offset));
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -31657,7 +31693,7 @@ button.stack-display__thread,
 .compact-composer__menu-empty {
   padding: 6px 8px;
   color: var(--text-muted);
-  font-size: 11px;
+  font-size: calc(11px + var(--menu-text-offset));
 }
 
 /* Same switch anatomy (and motion) as the thread-options menu toggle, at
@@ -34847,9 +34883,9 @@ button.stack-display__thread,
 }
 
 .thread-todo-project__pop .project-picker__row {
-  min-height: 32px;
+  min-height: calc(32px + var(--menu-row-offset));
   padding: 5px 10px;
-  font-size: 13px;
+  font-size: calc(13px + var(--menu-text-offset));
 }
 
 .thread-todo-project__tag {
@@ -35002,7 +35038,7 @@ button.stack-display__thread,
 .todo-split__item {
   display: flex;
   width: 100%;
-  min-height: 30px;
+  min-height: calc(30px + var(--menu-row-offset));
   align-items: center;
   gap: 6px;
   padding: 5px 8px 5px 6px;
@@ -35012,7 +35048,7 @@ button.stack-display__thread,
   color: var(--text-primary);
   cursor: pointer;
   font: inherit;
-  font-size: 12.5px;
+  font-size: calc(12.5px + var(--menu-text-offset));
   line-height: 1.3;
   text-align: left;
 }
@@ -46019,7 +46055,7 @@ div.composer-error-row__toggle {
   position: fixed;
   z-index: 150;
   overflow-y: auto;
-  font-size: 13px;
+  font-size: calc(13px + var(--menu-text-offset));
   display: flex;
   width: max-content;
   min-width: 220px;
@@ -49883,13 +49919,13 @@ div.composer-error-row__toggle {
 }
 
 .automation-agent-picker__tab {
-  min-height: 28px;
+  min-height: calc(28px + var(--menu-row-offset));
   border: 1px solid transparent;
   border-radius: 5px;
   background: transparent;
   color: var(--text-secondary);
   font: inherit;
-  font-size: 12px;
+  font-size: calc(12px + var(--menu-text-offset));
   font-weight: 650;
   cursor: pointer;
 }
@@ -49914,13 +49950,13 @@ div.composer-error-row__toggle {
 
 .automation-agent-picker__search {
   width: 100%;
-  min-height: 30px;
+  min-height: calc(30px + var(--menu-row-offset));
   border: 1px solid var(--border-subtle);
   border-radius: 6px;
   background: var(--bg-app);
   color: var(--text-primary);
   font: inherit;
-  font-size: 12px;
+  font-size: calc(12px + var(--menu-text-offset));
   padding: 0 8px;
 }
 
@@ -49933,7 +49969,7 @@ div.composer-error-row__toggle {
 .automation-agent-picker__option {
   display: flex;
   width: 100%;
-  min-height: 30px;
+  min-height: calc(30px + var(--menu-row-offset));
   align-items: center;
   padding: 0 8px;
   border: 0;
@@ -49941,7 +49977,7 @@ div.composer-error-row__toggle {
   background: transparent;
   color: var(--text-primary);
   font: inherit;
-  font-size: 12px;
+  font-size: calc(12px + var(--menu-text-offset));
   font-weight: 600;
   text-align: left;
   cursor: pointer;
@@ -49968,7 +50004,7 @@ div.composer-error-row__toggle {
 .automation-agent-picker__option-meta {
   overflow: hidden;
   color: var(--text-muted);
-  font-size: 11px;
+  font-size: calc(11px + var(--menu-text-offset));
   font-weight: var(--font-weight-medium);
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -50001,7 +50037,7 @@ div.composer-error-row__toggle {
 .automation-agent-picker__empty {
   margin: 4px 6px;
   color: var(--text-muted);
-  font-size: 12px;
+  font-size: calc(12px + var(--menu-text-offset));
   line-height: 1.35;
 }
 
@@ -50016,7 +50052,7 @@ div.composer-error-row__toggle {
   border-color: var(--accent-border);
   background: var(--bg-panel-elevated);
   color: var(--text-primary);
-  font-size: 12px;
+  font-size: calc(12px + var(--menu-text-offset));
   font-weight: var(--font-weight-medium);
   line-height: 1.45;
 }
@@ -50651,7 +50687,7 @@ div.composer-error-row__toggle {
   padding: 8px 10px 4px;
   border-top: 1px solid var(--border-subtle);
   color: var(--text-muted);
-  font-size: 10px;
+  font-size: calc(10px + var(--menu-text-offset));
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -50669,7 +50705,7 @@ div.composer-error-row__toggle {
   border: 0;
   background: transparent;
   color: var(--text-primary);
-  font-size: 13px;
+  font-size: calc(13px + var(--menu-text-offset));
   text-align: left;
   cursor: pointer;
 }
@@ -50688,7 +50724,7 @@ div.composer-error-row__toggle {
 .automation-sender-picker__username {
   overflow: hidden;
   color: var(--text-muted);
-  font-size: 11px;
+  font-size: calc(11px + var(--menu-text-offset));
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -50699,7 +50735,7 @@ div.composer-error-row__toggle {
   border-radius: 4px;
   color: var(--text-muted);
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: calc(9px + var(--menu-text-offset));
   letter-spacing: 0.06em;
 }
 
@@ -50707,14 +50743,14 @@ div.composer-error-row__toggle {
   margin-left: auto;
   color: var(--text-muted);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: calc(11px + var(--menu-text-offset));
 }
 
 .automation-sender-picker__empty {
   margin: 0;
   padding: 10px;
   color: var(--text-muted);
-  font-size: 12px;
+  font-size: calc(12px + var(--menu-text-offset));
   line-height: 1.5;
 }
 
@@ -58606,7 +58642,7 @@ button.composer__subthread-source-parent:hover {
   padding: 6px 10px 3px;
   color: var(--text-muted);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: calc(10px + var(--menu-text-offset));
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -58629,7 +58665,7 @@ button.composer__subthread-source-parent:hover {
   padding: 6px 10px 2px;
   border-top: 1px solid var(--border-subtle);
   color: var(--text-muted);
-  font-size: 11.5px;
+  font-size: calc(11.5px + var(--menu-text-offset));
   line-height: 1.4;
 }
 
@@ -58683,7 +58719,7 @@ button.composer__subthread-source-parent:hover {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  line-height: 16px;
+  line-height: calc(16px + var(--menu-text-offset));
 }
 
 /* A section heading lines up with the rows' 8px inset rather than the
@@ -58715,7 +58751,7 @@ button.composer__subthread-source-parent:hover {
 
 .composer-dropdown__option {
   width: 100%;
-  min-height: 30px;
+  min-height: calc(30px + var(--menu-row-offset));
   display: flex;
   align-items: flex-start;
   gap: 8px;
@@ -58725,8 +58761,8 @@ button.composer__subthread-source-parent:hover {
   background: transparent;
   color: var(--text-primary);
   font: inherit;
-  font-size: 13px;
-  line-height: 18px;
+  font-size: calc(13px + var(--menu-text-offset));
+  line-height: calc(18px + var(--menu-text-offset));
   text-align: left;
 }
 
@@ -58750,7 +58786,7 @@ button.composer__subthread-source-parent:hover {
   width: 14px;
   flex: 0 0 14px;
   color: var(--accent-bright);
-  line-height: 18px;
+  line-height: calc(18px + var(--menu-text-offset));
   text-align: center;
 }
 
@@ -58777,7 +58813,7 @@ button.composer__subthread-source-parent:hover {
 .composer-dropdown__option-description {
   min-width: 0;
   color: var(--text-muted);
-  font-size: 11.5px;
+  font-size: calc(11.5px + var(--menu-text-offset));
   line-height: 1.35;
   overflow-wrap: anywhere;
 }
@@ -58831,11 +58867,11 @@ button.composer__subthread-source-parent:hover {
    so every row in it, including "Use default for monitor suggestions",
    matches. */
 .composer-dropdown__menu--dense .composer-dropdown__option {
-  min-height: 28px;
+  min-height: calc(28px + var(--menu-row-offset));
   padding: 6px 8px;
   border-radius: 4px;
-  font-size: 13px;
-  line-height: 16px;
+  font-size: calc(13px + var(--menu-text-offset));
+  line-height: calc(16px + var(--menu-text-offset));
 }
 
 /* Rows stack with no gap in every composer menu, dense or not, so the shared
@@ -58875,7 +58911,7 @@ button.composer__subthread-source-parent:hover {
    override is visibly different from following the global setting. */
 .composer-thread-options__note {
   color: var(--text-muted);
-  font-size: 11px;
+  font-size: calc(11px + var(--menu-text-offset));
   font-weight: var(--font-weight-regular);
 }
 
@@ -59019,7 +59055,7 @@ button.composer__subthread-source-parent:hover {
   background: transparent;
   color: var(--text-primary);
   font: inherit;
-  font-size: 13px;
+  font-size: calc(13px + var(--menu-text-offset));
 }
 
 .project-picker__search-input::placeholder,
@@ -59033,7 +59069,7 @@ button.composer__subthread-source-parent:hover {
   flex: 0 0 auto;
   padding: 6px 10px 4px;
   color: var(--text-muted);
-  font-size: 11px;
+  font-size: calc(11px + var(--menu-text-offset));
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -59056,15 +59092,15 @@ button.composer__subthread-source-parent:hover {
   gap: 8px;
   /* The composer's picker density, the model picker's 30px rows at 13px
      (see "Composer menu density"). */
-  min-height: 30px;
+  min-height: calc(30px + var(--menu-row-offset));
   padding: 6px 10px;
   border: 0;
   border-radius: 6px;
   background: transparent;
   color: var(--text-primary);
   font: inherit;
-  font-size: 13px;
-  line-height: 18px;
+  font-size: calc(13px + var(--menu-text-offset));
+  line-height: calc(18px + var(--menu-text-offset));
   text-align: left;
   cursor: pointer;
 }
@@ -59272,11 +59308,11 @@ button.composer__subthread-source-parent:hover {
      default badge sets its own border-color. */
   border: 1px solid transparent;
   border-radius: 999px;
-  font-size: 10px;
+  font-size: calc(10px + var(--menu-text-offset));
   font-weight: 600;
   /* Its own line, not the row's 18px: 14px + padding + border is 18px, so
      a badge never makes its row taller than a row without one. */
-  line-height: 14px;
+  line-height: calc(14px + var(--menu-text-offset));
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
@@ -59306,7 +59342,7 @@ button.composer__subthread-source-parent:hover {
 .branch-picker__option-time {
   flex: 0 0 auto;
   color: var(--text-muted);
-  font-size: 12px;
+  font-size: calc(12px + var(--menu-text-offset));
   font-variant-numeric: tabular-nums;
 }
 
@@ -59318,7 +59354,7 @@ button.composer__subthread-source-parent:hover {
   margin: 0;
   padding: 12px 10px;
   color: var(--text-muted);
-  font-size: 13px;
+  font-size: calc(13px + var(--menu-text-offset));
 }
 
 /* Draft `@`-referenced directory (linked to the thread when the turn is
@@ -59578,7 +59614,7 @@ button.composer__subthread-source-parent:hover {
 .reference-picker__row-path {
   flex: 1;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: calc(11px + var(--menu-text-offset));
   color: var(--text-muted);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -59627,7 +59663,7 @@ button.composer__subthread-source-parent:hover {
 .reference-picker__empty {
   padding: 8px 12px;
   color: var(--text-muted);
-  font-size: 12px;
+  font-size: calc(12px + var(--menu-text-offset));
 }
 
 .project-picker__error {
@@ -59640,7 +59676,7 @@ button.composer__subthread-source-parent:hover {
      name (UI-THEME.md). */
   background: var(--danger-soft);
   color: var(--danger-text);
-  font-size: 12px;
+  font-size: calc(12px + var(--menu-text-offset));
   line-height: 1.35;
 }
 
@@ -59731,7 +59767,7 @@ button.composer__subthread-source-parent:hover {
   background: transparent;
   color: var(--text-muted);
   font: inherit;
-  font-size: 12px;
+  font-size: calc(12px + var(--menu-text-offset));
   font-weight: 600;
   cursor: pointer;
 }
@@ -62748,11 +62784,11 @@ button.stepped-bar__tick:focus-visible {
   gap: 12px;
   padding: 2px 4px 6px;
   color: var(--text-secondary);
-  font-size: 11px;
+  font-size: calc(11px + var(--menu-text-offset));
 }
 
 .composer__skill-picker-refresh {
-  min-height: 24px;
+  min-height: calc(24px + var(--menu-row-offset));
   padding: 2px 6px;
   border: 1px solid var(--border-subtle);
   border-radius: 4px;
@@ -62779,7 +62815,7 @@ button.stepped-bar__tick:focus-visible {
 .composer__skill-picker-empty {
   margin: 6px 4px;
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: calc(12px + var(--menu-text-offset));
 }
 
 .composer__autocomplete-option--hidden {
@@ -63006,7 +63042,7 @@ button.stepped-bar__tick:focus-visible {
 .composer__autocomplete--emoji .composer__autocomplete-option {
   display: grid;
   grid-template-columns: 22px auto minmax(0, 1fr);
-  min-height: 32px;
+  min-height: calc(32px + var(--menu-row-offset));
   align-items: center;
   gap: 8px;
   padding: 6px 10px;
@@ -63018,14 +63054,14 @@ button.stepped-bar__tick:focus-visible {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 16px;
+  font-size: calc(16px + var(--menu-text-offset));
   line-height: 1;
 }
 
 .composer__autocomplete-emoji-shortcode {
   overflow: hidden;
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: calc(12px + var(--menu-text-offset));
   font-weight: 600;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -63034,7 +63070,7 @@ button.stepped-bar__tick:focus-visible {
 .composer__autocomplete-emoji-name {
   overflow: hidden;
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: calc(12px + var(--menu-text-offset));
   text-align: right;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -63063,7 +63099,7 @@ button.stepped-bar__tick:focus-visible {
 .composer__autocomplete--directories .composer__autocomplete-option:not(.composer__autocomplete-option--action) {
   display: grid;
   grid-template-columns: minmax(0, 160px) minmax(0, 1fr);
-  min-height: 38px;
+  min-height: calc(38px + var(--menu-row-offset));
   align-items: center;
   gap: 8px;
   padding: 7px 10px;
@@ -63081,7 +63117,7 @@ button.stepped-bar__tick:focus-visible {
 
 .composer__autocomplete--directories .composer__autocomplete-title {
   overflow: hidden;
-  font-size: 14px;
+  font-size: calc(14px + var(--menu-text-offset));
   font-weight: var(--font-weight-medium);
   white-space: nowrap;
 }
@@ -63095,7 +63131,7 @@ button.stepped-bar__tick:focus-visible {
   overflow: hidden;
   color: var(--text-muted);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: calc(11px + var(--menu-text-offset));
   text-align: right;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -63111,7 +63147,7 @@ button.stepped-bar__tick:focus-visible {
 
 .composer__autocomplete--directories
   .composer__autocomplete-option--action {
-  min-height: 38px;
+  min-height: calc(38px + var(--menu-row-offset));
   justify-content: center;
   padding: 7px 10px;
   border: 0;
@@ -63174,7 +63210,7 @@ button.stepped-bar__tick:focus-visible {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 13px;
+  font-size: calc(13px + var(--menu-text-offset));
   font-weight: 600;
   min-width: 0;
 }
@@ -63236,7 +63272,7 @@ button.stepped-bar__tick:focus-visible {
   border: 1px solid var(--border-subtle);
   border-radius: 999px;
   color: var(--text-secondary);
-  font-size: 10px;
+  font-size: calc(10px + var(--menu-text-offset));
   font-weight: 700;
   line-height: 1.2;
   text-overflow: ellipsis;
@@ -63448,7 +63484,7 @@ button.stepped-bar__tick:focus-visible {
 
 .composer__autocomplete-meta {
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: calc(12px + var(--menu-text-offset));
   line-height: 1.45;
 }
 
@@ -63477,7 +63513,7 @@ button.stepped-bar__tick:focus-visible {
   padding: 6px 8px 2px;
   border-top: 1px solid var(--border-subtle);
   color: var(--text-muted);
-  font-size: 10px;
+  font-size: calc(10px + var(--menu-text-offset));
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -63495,7 +63531,7 @@ button.stepped-bar__tick:focus-visible {
 .composer__autocomplete-remote-loading {
   padding: 6px 12px 8px;
   color: var(--text-muted);
-  font-size: 11px;
+  font-size: calc(11px + var(--menu-text-offset));
   font-style: italic;
 }
 
@@ -63947,7 +63983,7 @@ select.composer__review-input {
 .review-commit-picker__option {
   display: grid;
   width: 100%;
-  min-height: 38px;
+  min-height: calc(38px + var(--menu-row-offset));
   grid-template-columns: minmax(64px, max-content) minmax(0, 1fr) max-content;
   align-items: center;
   gap: 10px;
@@ -63958,7 +63994,7 @@ select.composer__review-input {
   color: var(--text-primary);
   cursor: pointer;
   font: inherit;
-  font-size: 13px;
+  font-size: calc(13px + var(--menu-text-offset));
   line-height: 1.35;
   text-align: left;
 }
@@ -63997,7 +64033,7 @@ select.composer__review-input {
 
 .review-commit-picker__time {
   color: var(--text-muted);
-  font-size: 12px;
+  font-size: calc(12px + var(--menu-text-offset));
   font-variant-numeric: tabular-nums;
 }
 
@@ -64806,7 +64842,7 @@ select.composer__review-input {
 
 .composer__schedule-menu-item {
   width: 100%;
-  min-height: 34px;
+  min-height: calc(34px + var(--menu-row-offset));
   display: flex;
   align-items: center;
   padding: 7px 10px;
@@ -64816,7 +64852,7 @@ select.composer__review-input {
   color: var(--text-primary);
   cursor: pointer;
   font: inherit;
-  font-size: 13px;
+  font-size: calc(13px + var(--menu-text-offset));
   line-height: 1.3;
   text-align: left;
 }
@@ -64838,7 +64874,7 @@ select.composer__review-input {
 .composer-thread-options__section {
   padding: 6px 10px 4px;
   color: var(--text-muted);
-  font-size: 11px;
+  font-size: calc(11px + var(--menu-text-offset));
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -64939,7 +64975,7 @@ select.composer__review-input {
    .composer-dropdown__option-description. */
 .composer__schedule-menu-item-description {
   color: var(--text-muted);
-  font-size: 11.5px;
+  font-size: calc(11.5px + var(--menu-text-offset));
   line-height: 1.35;
   overflow-wrap: anywhere;
 }
@@ -64954,7 +64990,7 @@ select.composer__review-input {
   margin-left: auto;
   padding-left: 16px;
   color: var(--text-muted);
-  font-size: 12px;
+  font-size: calc(12px + var(--menu-text-offset));
   font-weight: var(--font-weight-medium);
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.02em;
@@ -69132,7 +69168,7 @@ select.composer__review-input {
 .federation-status-control__body .federation-connections { margin: 0; font-size: 12px; }
 .federation-status-control__menu-anchor { position: relative; }
 .federation-status-control__menu { position: absolute; top: calc(100% + 4px); right: 0; z-index: 2; display: flex; flex-direction: column; width: 260px; padding: 5px; border: 1px solid var(--border-strong); border-radius: 8px; background: var(--bg-panel-elevated); box-shadow: var(--shadow-popover); }
-.federation-status-control__menu-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 8px; border: 0; border-radius: 5px; background: transparent; color: var(--text-primary); font: var(--font-weight-medium) 12px/1.3 var(--font-sans, sans-serif); text-align: left; cursor: pointer; }
+.federation-status-control__menu-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 8px; border: 0; border-radius: 5px; background: transparent; color: var(--text-primary); font: var(--font-weight-medium) calc(12px + var(--menu-text-offset))/1.3 var(--font-sans, sans-serif); text-align: left; cursor: pointer; }
 .federation-status-control__menu-item:hover:not(:disabled), .federation-status-control__menu-item:focus-visible { background: var(--surface-overlay-hover); }
 /* The focused item is the one Enter takes; the ring keeps it apart from the hovered one. */
 .federation-status-control__menu-item:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
@@ -69429,7 +69465,7 @@ details.launchpad-pending__output > summary .launchpad-pending__command-label {
      rows that say `font: inherit` — and slots with no weight of their own,
      like `__row-path` — get list typography wherever the panel is mounted. */
   color: var(--text-primary);
-  font-size: 13px;
+  font-size: calc(13px + var(--menu-text-offset));
   font-weight: var(--font-weight-regular);
 }
 
@@ -69450,9 +69486,9 @@ details.launchpad-pending__output > summary .launchpad-pending__command-label {
    (docs/design/automation-surfaces-v1) was measured against, while the
    composer pickers it shares `.project-picker__row` with use 30px rows. */
 .messaging-surface-picker__panel .project-picker__row {
-  min-height: 38px;
+  min-height: calc(38px + var(--menu-row-offset));
   padding: 7px 10px;
-  font-size: 14px;
+  font-size: calc(14px + var(--menu-text-offset));
   line-height: 1.35;
 }
 
@@ -69465,7 +69501,7 @@ details.launchpad-pending__output > summary .launchpad-pending__command-label {
   justify-content: center;
   color: var(--text-muted);
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: calc(13px + var(--menu-text-offset));
 }
 
 /* `.project-picker__row-name` caps at 160px, which is right inside a ~420px
@@ -69503,7 +69539,7 @@ details.launchpad-pending__output > summary .launchpad-pending__command-label {
    600, and a heavy context would read as part of the name. */
 .messaging-surface-picker__context {
   color: var(--text-muted);
-  font-size: 12px;
+  font-size: calc(12px + var(--menu-text-offset));
   font-weight: var(--font-weight-regular);
 }
 
@@ -69529,7 +69565,7 @@ details.launchpad-pending__output > summary .launchpad-pending__command-label {
 .messaging-surface-picker__seen {
   flex: 0 0 auto;
   color: var(--text-muted);
-  font-size: 11px;
+  font-size: calc(11px + var(--menu-text-offset));
   font-variant-numeric: tabular-nums;
 }
 
@@ -70728,7 +70764,7 @@ button.usage-timeline__legend-item[aria-pressed="true"] { background: var(--bg-r
 .terminal-menu__item {
   display: flex;
   width: 100%;
-  min-height: 28px;
+  min-height: calc(28px + var(--menu-row-offset));
   align-items: center;
   justify-content: space-between;
   gap: 12px;
@@ -70739,7 +70775,7 @@ button.usage-timeline__legend-item[aria-pressed="true"] { background: var(--bg-r
   color: var(--text-primary);
   cursor: pointer;
   font: inherit;
-  font-size: 12.5px;
+  font-size: calc(12.5px + var(--menu-text-offset));
   line-height: 1.3;
   text-align: left;
 }
@@ -70759,7 +70795,7 @@ button.usage-timeline__legend-item[aria-pressed="true"] { background: var(--bg-r
 .terminal-menu__item.is-danger { color: var(--danger-text); }
 .terminal-menu__item kbd {
   color: var(--text-subtle);
-  font: var(--font-weight-medium) 10.5px var(--font-mono);
+  font: var(--font-weight-medium) calc(10.5px + var(--menu-text-offset)) var(--font-mono);
 }
 .terminal-menu__separator {
   height: 1px;
@@ -71378,7 +71414,7 @@ button.usage-timeline__legend-item[aria-pressed="true"] { background: var(--bg-r
 .todo-model-picker__detail {
   flex: none;
   color: var(--text-muted);
-  font-size: 11px;
+  font-size: calc(11px + var(--menu-text-offset));
 }
 
 /* Section heads, Custom and the footnote share the rows' text column. */
@@ -71399,8 +71435,8 @@ button.usage-timeline__legend-item[aria-pressed="true"] { background: var(--bg-r
   margin: 6px 0 0;
   color: var(--text-muted);
   font-family: var(--font-sans);
-  font-size: 11px;
-  line-height: 16px;
+  font-size: calc(11px + var(--menu-text-offset));
+  line-height: calc(16px + var(--menu-text-offset));
 }
 
 .todo-model-picker__error {
