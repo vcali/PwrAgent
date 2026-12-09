@@ -18,8 +18,11 @@ import { parseStyleRules } from "./css-style-rules";
  * row height is a row that clips its text at XL.
  *
  * The control that opens a menu (a composer chip, a picker trigger) belongs
- * to its surface and is not listed. Hover cards, tooltips, dialogs and the
- * jump palette are not menus and are not listed either. A new menu family
+ * to its surface and is not listed. Hover cards, tooltips and dialogs are not
+ * menus and are not listed either. The jump palette and the thread-search
+ * picker are lists of options, so their own text is listed; the chips and
+ * status mark they borrow from the sidebar's thread row hold still with the
+ * sidebar, and the picker's field takes its host's type. A new menu family
  * joins this list.
  */
 const MENU_FAMILIES: Record<string, readonly string[]> = {
@@ -79,6 +82,17 @@ const MENU_FAMILIES: Record<string, readonly string[]> = {
   ],
   "context menus": ["thread-context-menu"],
   "federation status menu": ["federation-status-control__menu"],
+  "jump palette": [
+    "jump-palette__panel",
+    "jump-palette__field",
+    "jump-palette__input",
+    "jump-palette__esc",
+    "jump-palette__results",
+    "jump-palette__row",
+    "jump-palette__empty",
+    "jump-palette__section-divider",
+    "jump-palette__foot",
+  ],
   "messaging status popover": ["messaging-status-popover"],
   "messaging surface picker": [
     "messaging-surface-picker__panel",
@@ -124,6 +138,12 @@ const MENU_FAMILIES: Record<string, readonly string[]> = {
   ],
   "terminal menu": ["terminal-menu"],
   "thread row chip menu": ["thread-row__chip-menu"],
+  "thread-search picker": [
+    "thread-search-picker__results",
+    "thread-search-picker__empty",
+    "thread-search-picker__foot",
+    "thread-search-picker__status",
+  ],
   "to-do menus": [
     "todo-split__menu",
     "todo-split__item",

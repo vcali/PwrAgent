@@ -2849,7 +2849,7 @@ textarea,
   background: transparent;
   color: var(--text-primary);
   font-family: var(--font-sans);
-  font-size: 15px;
+  font-size: calc(15px + var(--menu-text-offset));
   font-weight: var(--font-weight-medium);
   outline: none;
 }
@@ -2874,7 +2874,7 @@ textarea,
   border-radius: 5px;
   color: var(--text-muted);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: calc(10px + var(--menu-text-offset));
   font-weight: 600;
   letter-spacing: 0.06em;
 }
@@ -2923,7 +2923,7 @@ textarea,
   min-width: 0;
   overflow: hidden;
   color: var(--text-primary);
-  font-size: 13.5px;
+  font-size: calc(13.5px + var(--menu-text-offset));
   font-weight: 600;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -2960,6 +2960,10 @@ textarea,
   display: none;
 }
 
+/* The palette's own text follows the interface text size, as a menu's does.
+   What it borrows from the sidebar's thread row (this PR chip, the agent and
+   machine chips, the status mark) holds still at every notch, as it does in
+   the sidebar, where only the title moves. */
 .jump-palette__row-prs .pr-chip {
   flex: none;
   height: 19px;
@@ -2992,7 +2996,7 @@ textarea,
   direction: rtl;
   color: var(--text-muted);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: calc(11px + var(--menu-text-offset));
   text-align: right;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -3014,7 +3018,7 @@ textarea,
   background: var(--bg-panel);
   color: var(--accent);
   font-family: var(--font-mono);
-  font-size: 9.5px;
+  font-size: calc(9.5px + var(--menu-text-offset));
   font-weight: 600;
 }
 
@@ -3026,7 +3030,7 @@ textarea,
   flex: none;
   min-width: 3.5em;
   color: var(--text-muted);
-  font-size: 12px;
+  font-size: calc(12px + var(--menu-text-offset));
   font-variant-numeric: tabular-nums;
   font-weight: var(--font-weight-medium);
   text-align: right;
@@ -3046,7 +3050,7 @@ textarea,
   margin: 0;
   padding: 34px 20px;
   color: var(--text-muted);
-  font-size: 13px;
+  font-size: calc(13px + var(--menu-text-offset));
   text-align: center;
 }
 
@@ -3057,7 +3061,7 @@ textarea,
   border-top: 1px solid var(--border-subtle);
   color: var(--text-muted);
   font-family: var(--font-mono);
-  font-size: 9.5px;
+  font-size: calc(9.5px + var(--menu-text-offset));
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -3073,7 +3077,7 @@ textarea,
   background: var(--bg-panel);
   color: var(--text-muted);
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: calc(10.5px + var(--menu-text-offset));
   font-weight: var(--font-weight-medium);
 }
 
@@ -26786,7 +26790,7 @@ a.button {
 }
 
 .thread-search-picker .jump-palette__row-title {
-  font-size: 12.5px;
+  font-size: calc(12.5px + var(--menu-text-offset));
 }
 
 .thread-search-picker .jump-palette__row-meta {
@@ -26810,14 +26814,18 @@ a.button {
   flex: 0 1 auto;
 }
 
-/* A block, not a flex box, so `text-overflow` reaches its text. */
+/* A block, not a flex box, so `text-overflow` reaches its text. A block
+   does not center its text, so the line fills the pill and the pill's height
+   follows the line: 19px at md, and never a line taller than its box at L
+   or XL. */
 .thread-search-picker .jump-palette__row-repo {
   display: inline-block;
   flex: 0 1 auto;
   min-width: 0;
   max-width: 50%;
+  height: auto;
   overflow: hidden;
-  line-height: 17px;
+  line-height: calc(17px + var(--menu-text-offset));
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -26839,7 +26847,7 @@ a.button {
   min-width: 0;
   color: var(--text-muted);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: calc(10px + var(--menu-text-offset));
   white-space: nowrap;
 }
 

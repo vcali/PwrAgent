@@ -613,9 +613,12 @@ bootstrap as the theme:
   Their sizes differ by role, so a menu keeps its tuned size and adds an
   offset: `font-size: calc(12px + var(--menu-text-offset))`, and a row
   height adds `--menu-row-offset`. Both are 0px at "md"; rows grow at L and
-  XL and never shrink below the 24px target-size floor. A new menu family
-  joins the list in `menu-text-size-contract.test.ts`, which fails on a
-  literal size or row height in a listed family.
+  XL and never shrink below the 24px target-size floor. The jump palette
+  and the thread-search picker are on it too: their own text moves, and the
+  chips and status mark they borrow from the sidebar's thread row hold still,
+  as they do in the sidebar. A new menu family joins the list in
+  `menu-text-size-contract.test.ts`, which fails on a literal size or row
+  height in a listed family.
 
 To prove which font drew a node, use CDP `CSS.getPlatformFontsForNode`. `document.fonts.check()` answers true for a family no face in the set matches.
 
