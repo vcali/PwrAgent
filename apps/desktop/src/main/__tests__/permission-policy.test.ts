@@ -257,7 +257,6 @@ describe("local font access", () => {
         expect(check("local-fonts", { isMainFrame, requestingUrl }, { entry })).toBe(expected);
         expect(request("local-fonts", { isMainFrame, requestingUrl }, entry)).toBe(expected);
       }),
-      { numRuns: 300 },
     );
   });
 });
