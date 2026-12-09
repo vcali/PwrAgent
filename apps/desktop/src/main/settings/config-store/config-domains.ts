@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import type {
   DesktopAppearanceDensity,
+  DesktopAppearanceFonts,
   DesktopDarkTheme,
   DesktopLightTheme,
   DesktopAppearanceTheme,
@@ -19,6 +20,7 @@ import {
   DEFAULT_PR_AUTO_DISPATCH_BUDGET_CAPACITY,
   DEFAULT_PR_AUTO_DISPATCH_BUDGET_REFILL_PER_MINUTE,
   DESKTOP_APPEARANCE_DENSITY_DEFAULT,
+  DESKTOP_APPEARANCE_FONTS_DEFAULT,
   DESKTOP_DARK_THEME_DEFAULT,
   DESKTOP_LIGHT_THEME_DEFAULT,
   DESKTOP_APPEARANCE_THEME_DEFAULT,
@@ -57,6 +59,7 @@ export type NormalizedGeneralConfig = Readonly<{
     density: DesktopAppearanceDensity;
     sidebarTextSize: DesktopTextSize;
     transcriptTextSize: DesktopTextSize;
+    fonts: Readonly<DesktopAppearanceFonts>;
   }>;
   settings: ConfigSection<"general">;
 }>;
@@ -291,6 +294,10 @@ export function normalizeConfigDomains(params: {
         transcriptTextSize:
           config.general?.appearance?.transcriptTextSize
           ?? DESKTOP_TEXT_SIZE_DEFAULT,
+        fonts: {
+          ...DESKTOP_APPEARANCE_FONTS_DEFAULT,
+          ...config.general?.appearance?.fonts,
+        },
       },
       settings: config.general ?? {},
     },
