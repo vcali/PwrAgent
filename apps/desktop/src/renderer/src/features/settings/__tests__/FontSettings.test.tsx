@@ -87,7 +87,7 @@ describe("Appearance fonts and text sizes", () => {
     const appearance = controller();
     render(<FontSettings appearanceController={appearance} />);
 
-    const interfaceFont = screen.getByRole("combobox", { name: "Interface font" });
+    const interfaceFont = screen.getByRole("combobox", { name: "Sidebar font" });
     await waitFor(() => {
       expect(selectOptionLabels(interfaceFont)).toEqual([
         "Geist Sans",
@@ -98,31 +98,31 @@ describe("Appearance fonts and text sizes", () => {
     chooseSelectOption(interfaceFont, /Fira Sans/);
     expect(appearance.setFonts).toHaveBeenLastCalledWith({ interfaceFamily: "Fira Sans" });
 
-    const editorFont = screen.getByRole("combobox", { name: "Editor font" });
-    expect(selectOptionLabels(editorFont)[0]).toBe("Same as interface");
+    const editorFont = screen.getByRole("combobox", { name: "Transcript font" });
+    expect(selectOptionLabels(editorFont)[0]).toBe("Same as sidebar");
     chooseSelectOption(editorFont, /Menlo/);
     expect(appearance.setFonts).toHaveBeenLastCalledWith({ editorFamily: "Menlo" });
 
     fireEvent.click(
-      within(screen.getByRole("radiogroup", { name: "Editor weight" }))
+      within(screen.getByRole("radiogroup", { name: "Transcript weight" }))
         .getByRole("radio", { name: "Bold" }),
     );
     expect(appearance.setFonts).toHaveBeenLastCalledWith({ editorWeight: "bold" });
   });
 
-  it("groups each surface's font, weight and text size, with the preview under the editor's", async () => {
+  it("offers only the Sidebar and Transcript groups, each with its font, weight and text size", async () => {
     const FontSettings = await loadFontSettings();
     const { container } = render(<FontSettings appearanceController={controller()} />);
     expect(groupedFieldLabels(container)).toEqual([
-      "# Interface",
-      "Interface font",
-      "Interface weight",
+      "# Sidebar",
+      "Sidebar font",
+      "Sidebar weight",
       "Sidebar text size",
-      "# Editor",
-      "Editor font",
-      "Editor weight",
+      "# Transcript",
+      "Transcript font",
+      "Transcript weight",
       "Transcript text size",
-      "Editor preview",
+      "Transcript preview",
     ]);
   });
 
@@ -158,10 +158,10 @@ describe("Appearance fonts and text sizes", () => {
       <FontSettings appearanceController={controller({ editorFamily: "Comic Code" })} />,
     );
 
-    const editorFont = screen.getByRole("combobox", { name: "Editor font" });
+    const editorFont = screen.getByRole("combobox", { name: "Transcript font" });
     await waitFor(() => {
       expect(selectOptionLabels(editorFont)).toEqual([
-        "Same as interface",
+        "Same as sidebar",
         "Comic Code",
         "Menlo",
       ]);
@@ -175,7 +175,7 @@ describe("Appearance fonts and text sizes", () => {
     ).toBeTruthy();
   });
 
-  it("names the interface font as the editor's stand-in only while it is installed", async () => {
+  it("names the sidebar font as the transcript's stand-in only while it is installed", async () => {
     installFonts(["Menlo", "Fira Sans"]);
     const FontSettings = await loadFontSettings();
     const { rerender } = render(
@@ -216,9 +216,9 @@ describe("Appearance fonts and text sizes", () => {
     installFonts(["Menlo", "Fira Sans"]);
     const FontSettings = await loadFontSettings();
     render(<FontSettings appearanceController={controller({ editorFamily: "menlo" })} />);
-    const editorFont = screen.getByRole("combobox", { name: "Editor font" });
+    const editorFont = screen.getByRole("combobox", { name: "Transcript font" });
     await waitFor(() => {
-      expect(selectOptionLabels(editorFont)).toEqual(["Same as interface", "Fira Sans", "Menlo"]);
+      expect(selectOptionLabels(editorFont)).toEqual(["Same as sidebar", "Fira Sans", "Menlo"]);
     });
     expect(screen.queryByText(/isn't installed/)).toBeNull();
   });
@@ -248,7 +248,7 @@ describe("Appearance fonts and text sizes", () => {
       ),
     ).not.toHaveLength(0);
     expect(
-      selectOptionLabels(screen.getByRole("combobox", { name: "Interface font" })),
+      selectOptionLabels(screen.getByRole("combobox", { name: "Sidebar font" })),
     ).toEqual(["Geist Sans"]);
   });
 
@@ -334,11 +334,11 @@ describe("Appearance fonts and text sizes", () => {
     expect(disconnect).toHaveBeenCalled();
   });
 
-  it("captions the editor preview", async () => {
+  it("captions the transcript preview", async () => {
     const FontSettings = await loadFontSettings();
     render(<FontSettings appearanceController={controller()} />);
     // jsdom names no figure from its caption, so find it through the caption.
-    const preview = screen.getByText("Editor preview").closest("figure");
+    const preview = screen.getByText("Transcript preview").closest("figure");
     expect(preview?.className).toBe("font-preview");
     expect(preview?.querySelector(".font-preview__sample")?.textContent).toContain(
       "open a pull request",

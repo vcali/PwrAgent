@@ -609,15 +609,18 @@ The renderer bundles Geist Sans and Geist Mono from `@fontsource/geist-sans` and
 
 ### Operator fonts
 
-Settings → General → Appearance lets the operator pick an installed family and
-a weight for the interface, and a family and weight for the editor (the reply
-box and the compact composer). Sizes come from the two text-size axes: menus
-follow the sidebar text size, and the editor follows the transcript text size.
+Settings → General → Appearance has two type groups, Sidebar and Transcript,
+each with an installed family, a weight and a text size. The Sidebar group is
+the interface: the sidebar, menus, Settings and the rest of the chrome. The
+Transcript group is the thread transcript and the editors you write in (the
+reply box and the compact composer), so what you write matches what you
+read. Menus follow the sidebar text size; the editor follows the transcript
+text size.
 PwrAgent ships no extra fonts for this: the lists come from
 `queryLocalFonts()` (`lib/local-fonts.ts`), read once per window. The choices
-live in `[general.appearance]` as `interface_font`, `interface_font_weight`,
-`editor_font` and `editor_font_weight`, and reach `<html>` on the first paint
-through the same bootstrap as the theme:
+live in `[general.appearance]` as `interface_font` and `interface_font_weight`
+(Sidebar) and `editor_font` and `editor_font_weight` (Transcript), and reach
+`<html>` on the first paint through the same bootstrap as the theme:
 
 - A family is set inline as a quoted CSS string, `--interface-font-family`
   or `--editor-font-family`, with a `data-interface-font` /
@@ -639,6 +642,12 @@ through the same bootstrap as the theme:
 - Read `--font-editor`, `--editor-text-size` and `--editor-font-weight` in
   any new surface the operator writes into. `--editor-text-size` moves with
   the transcript text size (`<html data-transcript-text>`).
+- The transcript takes the editor's family and weight by scope:
+  `.transcript-list` (and the launchpad's submitted message) sets
+  `font-family: var(--font-editor)` and points the body weight tokens at the
+  editor's. Transcript text inherits the family, so don't name
+  `--font-sans` in a transcript rule. `transcript-font-scope-contract.test.ts`
+  holds the scope.
 - The sidebar text size (`<html data-sidebar-text>`) also scales menus,
   select lists, context menus and popovers, not the control that opens one.
   Their sizes differ by role, so a menu keeps its tuned size and adds an
