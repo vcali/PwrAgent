@@ -225,20 +225,6 @@ export function applyFontAttributes(fonts: FontsPreference): void {
     "data-editor-weight",
     fonts.editorWeight === "bold" ? "bold" : undefined,
   );
-  applyOptionalAttribute(
-    root,
-    "data-editor-text",
-    fonts.editorTextSize === DESKTOP_TEXT_SIZE_DEFAULT
-      ? undefined
-      : fonts.editorTextSize,
-  );
-  applyOptionalAttribute(
-    root,
-    "data-interface-text",
-    fonts.interfaceTextSize === DESKTOP_TEXT_SIZE_DEFAULT
-      ? undefined
-      : fonts.interfaceTextSize,
-  );
 }
 
 /** Whether `applyAppearanceAttributes` (or the pre-paint bootstrap) has

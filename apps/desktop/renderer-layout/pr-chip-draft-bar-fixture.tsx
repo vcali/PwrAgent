@@ -74,10 +74,11 @@ const root = createRoot(document.getElementById("root")!);
 const prChipDraftBar = {
   render(options: { editorTextSize: "xs" | "sm" | "md" | "lg" | "xl" }) {
     document.documentElement.dataset.theme = "dark";
+    // The editor follows the transcript text size, whose notches set it.
     if (options.editorTextSize === "md") {
-      delete document.documentElement.dataset.editorText;
+      delete document.documentElement.dataset.transcriptText;
     } else {
-      document.documentElement.dataset.editorText = options.editorTextSize;
+      document.documentElement.dataset.transcriptText = options.editorTextSize;
     }
     flushSync(() => root.render(
       <div style={{ padding: 24, display: "grid", gap: 24, background: "var(--bg-app)" }}>

@@ -530,34 +530,27 @@ export const DESKTOP_FONT_WEIGHT_DEFAULT: DesktopFontWeight = "regular";
  *
  * - Interface: menus, the sidebar, Settings and transcript prose, every
  *   surface that reads `--font-sans`. Code, paths and the terminal keep
- *   `--font-mono`. Sizes come from the per-surface text-size axes.
+ *   `--font-mono`. Sizes come from the per-surface text-size axes; menus
+ *   follow the sidebar's.
  * - Editor: the markdown editors a prompt is written in. An empty family
- *   follows the interface font.
+ *   follows the interface font. Its size follows the transcript's.
  *
  * Persisted flat in `[general.appearance]` as `interface_font`,
- * `interface_font_weight`, `interface_text_size`, `editor_font`,
- * `editor_font_weight` and `editor_text_size`; a default value is never
- * written.
+ * `interface_font_weight`, `editor_font` and `editor_font_weight`; a
+ * default value is never written.
  */
 export type DesktopAppearanceFonts = {
   interfaceFamily: string;
   interfaceWeight: DesktopFontWeight;
-  /** Same notches again, for the text of menus, select lists, context
-   *  menus and popovers; "md" draws each at the size it was tuned at. */
-  interfaceTextSize: DesktopTextSize;
   editorFamily: string;
   editorWeight: DesktopFontWeight;
-  /** Same notches as the other text-size axes; "md" is the editor's 14px. */
-  editorTextSize: DesktopTextSize;
 };
 
 export const DESKTOP_APPEARANCE_FONTS_DEFAULT: Readonly<DesktopAppearanceFonts> = {
   interfaceFamily: "",
   interfaceWeight: DESKTOP_FONT_WEIGHT_DEFAULT,
-  interfaceTextSize: DESKTOP_TEXT_SIZE_DEFAULT,
   editorFamily: "",
   editorWeight: DESKTOP_FONT_WEIGHT_DEFAULT,
-  editorTextSize: DESKTOP_TEXT_SIZE_DEFAULT,
 };
 
 /** Longer than any family name an OS ships; a longer value is not a font. */
@@ -616,17 +609,11 @@ export function normalizeDesktopAppearanceFonts(
     typeof candidate === "string" && isDesktopFontWeight(candidate)
       ? candidate
       : DESKTOP_FONT_WEIGHT_DEFAULT;
-  const textSize = (candidate: unknown): DesktopTextSize =>
-    typeof candidate === "string" && isDesktopTextSize(candidate)
-      ? candidate
-      : DESKTOP_TEXT_SIZE_DEFAULT;
   return {
     interfaceFamily: normalizeDesktopFontFamily(raw.interfaceFamily),
     interfaceWeight: weight(raw.interfaceWeight),
-    interfaceTextSize: textSize(raw.interfaceTextSize),
     editorFamily: normalizeDesktopFontFamily(raw.editorFamily),
     editorWeight: weight(raw.editorWeight),
-    editorTextSize: textSize(raw.editorTextSize),
   };
 }
 
@@ -637,10 +624,8 @@ export function sameDesktopAppearanceFonts(
   return (
     left.interfaceFamily === right.interfaceFamily
     && left.interfaceWeight === right.interfaceWeight
-    && left.interfaceTextSize === right.interfaceTextSize
     && left.editorFamily === right.editorFamily
     && left.editorWeight === right.editorWeight
-    && left.editorTextSize === right.editorTextSize
   );
 }
 

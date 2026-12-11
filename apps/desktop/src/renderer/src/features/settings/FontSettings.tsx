@@ -277,8 +277,8 @@ function fontFieldHelp(input: {
 
 /**
  * The Interface group of Settings → General → Appearance: the family and
- * weight of the interface font, then each interface surface's text size,
- * each scaling only its own surface. Every change applies to the open
+ * weight of the interface font, then the sidebar text size, which menus and
+ * popovers follow too. Every change applies to the open
  * windows on the click; the controller persists only the field that moved.
  */
 export function InterfaceTypeFields(props: {
@@ -347,26 +347,10 @@ export function InterfaceTypeFields(props: {
       />
       <TextSizeField
         label="Sidebar text size"
-        sub="Scales the thread and directory titles in the left sidebar. M is the tuned default; each notch moves the titles one pixel."
+        sub="Scales the thread and directory titles in the left sidebar, and the text of menus, select lists and popovers. M is the tuned default; each notch moves the text one pixel."
         value={appearance.sidebarTextSize}
         onChange={(value) => {
           controller.setSidebarTextSize(value);
-        }}
-      />
-      <TextSizeField
-        label="Transcript text size"
-        sub="Scales body text in the thread transcript — messages, plans, reviews, and prompts. M is the tuned default; each notch moves the text one pixel."
-        value={appearance.transcriptTextSize}
-        onChange={(value) => {
-          controller.setTranscriptTextSize(value);
-        }}
-      />
-      <TextSizeField
-        label="Menu text size"
-        sub="Menus, select lists, context menus and popovers. M is the tuned default; each notch moves their text one pixel."
-        value={fonts.interfaceTextSize}
-        onChange={(value) => {
-          controller.setFonts({ interfaceTextSize: value });
         }}
       />
     </>
@@ -374,9 +358,10 @@ export function InterfaceTypeFields(props: {
 }
 
 /**
- * The Editor group of Settings → General → Appearance: the family, weight
- * and size of the text you write to a thread, with a sample under all three
- * so each choice shows as it lands.
+ * The Editor group of Settings → General → Appearance: the family and
+ * weight of the text you write to a thread, then the transcript text size,
+ * which the editor follows so what you write matches what you read. A
+ * sample under all three shows each choice as it lands.
  */
 export function EditorTypeFields(props: {
   appearanceController: AppearanceController;
@@ -446,11 +431,11 @@ export function EditorTypeFields(props: {
         }
       />
       <TextSizeField
-        label="Editor text size"
-        sub="The reply box. M is the tuned default; each notch moves the text one pixel. The compact composer stays two pixels smaller."
-        value={fonts.editorTextSize}
+        label="Transcript text size"
+        sub="Scales body text in the thread transcript — messages, plans, reviews, and prompts — and the reply box you write in, so both read at one size. M is the tuned default; each notch moves the text one pixel. The compact composer stays two pixels smaller."
+        value={controller.appearance.transcriptTextSize}
         onChange={(value) => {
-          controller.setFonts({ editorTextSize: value });
+          controller.setTranscriptTextSize(value);
         }}
       />
       {/* The editor is not on screen in Settings, so this sample reads the

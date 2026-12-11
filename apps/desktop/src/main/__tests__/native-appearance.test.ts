@@ -22,10 +22,8 @@ const appearanceMocks = vi.hoisted(() => ({
     fonts: {
       interfaceFamily: "",
       interfaceWeight: "regular" as const,
-      interfaceTextSize: "md" as const,
       editorFamily: "",
       editorWeight: "regular" as const,
-      editorTextSize: "md" as const,
     },
   },
 }));

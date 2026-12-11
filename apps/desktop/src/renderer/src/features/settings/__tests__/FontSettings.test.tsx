@@ -118,12 +118,10 @@ describe("Appearance fonts and text sizes", () => {
       "Interface font",
       "Interface weight",
       "Sidebar text size",
-      "Transcript text size",
-      "Menu text size",
       "# Editor",
       "Editor font",
       "Editor weight",
-      "Editor text size",
+      "Transcript text size",
       "Editor preview",
     ]);
   });
@@ -137,12 +135,9 @@ describe("Appearance fonts and text sizes", () => {
       .getAllByRole("radiogroup")
       .map((group) => group.getAttribute("aria-label"))
       .filter((label) => label?.endsWith("text size"));
-    expect(sizes).toEqual([
-      "Sidebar text size",
-      "Transcript text size",
-      "Menu text size",
-      "Editor text size",
-    ]);
+    // Only the two surface axes: menus follow the sidebar, the editor the
+    // transcript.
+    expect(sizes).toEqual(["Sidebar text size", "Transcript text size"]);
 
     const pick = (name: string, notch: string) => {
       fireEvent.click(
@@ -153,26 +148,7 @@ describe("Appearance fonts and text sizes", () => {
     expect(appearance.setSidebarTextSize).toHaveBeenLastCalledWith("lg");
     pick("Transcript text size", "XS");
     expect(appearance.setTranscriptTextSize).toHaveBeenLastCalledWith("xs");
-    pick("Editor text size", "XL");
-    expect(appearance.setFonts).toHaveBeenLastCalledWith({ editorTextSize: "xl" });
-    expect(appearance.setFonts).toHaveBeenCalledTimes(1);
-  });
-
-  it("shows the saved menu text size and sets only that field", async () => {
-    const FontSettings = await loadFontSettings();
-    const appearance = controller({ interfaceTextSize: "lg" });
-    render(<FontSettings appearanceController={appearance} />);
-
-    const size = screen.getByRole("radiogroup", { name: "Menu text size" });
-    expect(
-      within(size).getByRole("radio", { name: "L" }).getAttribute("aria-checked"),
-    ).toBe("true");
-    expect(
-      within(size).getAllByRole("radio").map((radio) => radio.textContent),
-    ).toEqual(["XS", "S", "M", "L", "XL"]);
-
-    fireEvent.click(within(size).getByRole("radio", { name: "XL" }));
-    expect(appearance.setFonts).toHaveBeenLastCalledWith({ interfaceTextSize: "xl" });
+    expect(appearance.setFonts).not.toHaveBeenCalled();
   });
 
   it("keeps naming a saved font that is no longer installed", async () => {

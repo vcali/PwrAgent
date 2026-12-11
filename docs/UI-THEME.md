@@ -609,15 +609,15 @@ The renderer bundles Geist Sans and Geist Mono from `@fontsource/geist-sans` and
 
 ### Operator fonts
 
-Settings → General → Appearance lets the operator pick an installed family, a
-weight and a menu text size for the interface, and a family, size and weight
-for the editor (the reply box and the compact composer). PwrAgent ships no
-extra fonts for this: the lists come from `queryLocalFonts()`
-(`lib/local-fonts.ts`), read once per window. The choices live in
-`[general.appearance]` as `interface_font`, `interface_font_weight`,
-`interface_text_size`, `editor_font`, `editor_font_weight` and
-`editor_text_size`, and reach `<html>` on the first paint through the same
-bootstrap as the theme:
+Settings → General → Appearance lets the operator pick an installed family and
+a weight for the interface, and a family and weight for the editor (the reply
+box and the compact composer). Sizes come from the two text-size axes: menus
+follow the sidebar text size, and the editor follows the transcript text size.
+PwrAgent ships no extra fonts for this: the lists come from
+`queryLocalFonts()` (`lib/local-fonts.ts`), read once per window. The choices
+live in `[general.appearance]` as `interface_font`, `interface_font_weight`,
+`editor_font` and `editor_font_weight`, and reach `<html>` on the first paint
+through the same bootstrap as the theme:
 
 - A family is set inline as a quoted CSS string, `--interface-font-family`
   or `--editor-font-family`, with a `data-interface-font` /
@@ -637,8 +637,9 @@ bootstrap as the theme:
   stand out. Inside the editor, `--font-weight-regular` follows the editor
   weight instead.
 - Read `--font-editor`, `--editor-text-size` and `--editor-font-weight` in
-  any new surface the operator writes into.
-- The interface text size (`<html data-interface-text>`) scales menus,
+  any new surface the operator writes into. `--editor-text-size` moves with
+  the transcript text size (`<html data-transcript-text>`).
+- The sidebar text size (`<html data-sidebar-text>`) also scales menus,
   select lists, context menus and popovers, not the control that opens one.
   Their sizes differ by role, so a menu keeps its tuned size and adds an
   offset: `font-size: calc(12px + var(--menu-text-offset))`, and a row

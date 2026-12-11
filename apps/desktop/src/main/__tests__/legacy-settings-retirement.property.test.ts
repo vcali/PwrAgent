@@ -71,6 +71,8 @@ describe("legacy settings retirement", () => {
       ["experimental.codex_tool_discovery", "1.6"],
       ["acp_agents.grok.managed_builds", "1.6"],
       ["acp_agents.grok.managed_build_channel", "1.6"],
+      ["general.appearance.interface_text_size", "1.6"],
+      ["general.appearance.editor_text_size", "1.6"],
       ["experimental.incremental_markdown_rendering", "1.5"],
       ["experimental.markdown_math_rendering", "1.5"],
       ["general.hot_cpu_profiling_trigger_mode", "1.5"],

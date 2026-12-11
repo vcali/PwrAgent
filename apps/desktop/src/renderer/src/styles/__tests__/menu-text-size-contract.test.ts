@@ -6,8 +6,9 @@ import { firstCssRuleBody } from "./css-rule-body";
 import { parseStyleRules } from "./css-style-rules";
 
 /**
- * Locks the interface text size (Settings → General → Appearance) onto every
- * menu, select list, context menu and popover.
+ * Locks the menu text offset, which the sidebar text size (Settings →
+ * General → Appearance) sets, onto every menu, select list, context menu and
+ * popover.
  *
  * Menu text is not one size: an eyebrow is 10px, an item 12–13px, a picker
  * row 14px. So the axis is an offset each family adds to its own tuned size,
@@ -237,7 +238,7 @@ function where(rule: Rule, declaration: string): string {
   return `${rule.file}: ${rule.selectors.join(", ")} { ${declaration} }`;
 }
 
-describe("interface text size", () => {
+describe("menu text offset", () => {
   it("finds every listed family in the stylesheets", () => {
     const styled = new Set(
       familyRules.flatMap((rule) =>
@@ -327,7 +328,8 @@ describe("interface text size", () => {
   it("moves text one pixel a notch, and never lets a row fall behind it", () => {
     const notches = ["xs", "sm", "lg", "xl"] as const;
     const offsets = notches.map((notch) => {
-      const body = firstCssRuleBody(`:root[data-interface-text="${notch}"]`);
+      // Menus follow the sidebar text size: its notches carry the offsets.
+      const body = firstCssRuleBody(`:root[data-sidebar-text="${notch}"]`);
       const text = /--menu-text-offset:\s*(-?\d+)px;/.exec(body);
       // A notch that sets no row offset keeps the :root 0px.
       const row = /--menu-row-offset:\s*(-?\d+)px;/.exec(body);
