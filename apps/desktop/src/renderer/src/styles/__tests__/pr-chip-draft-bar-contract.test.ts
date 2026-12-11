@@ -72,7 +72,8 @@ const COMPACT_COMPOSER_PR = `.compact-composer ${COMPOSER_PR}`;
 
 /**
  * Every editor text size the stylesheet offers: the `:root` default and each
- * `data-editor-text` notch (Settings → General → Appearance). The composers size
+ * `data-transcript-text` notch, which the editor follows (Settings → General →
+ * Appearance → Transcript text size). The composers size
  * their pills off it, so each one is a pill height of its own.
  */
 const EDITOR_TEXT_SIZES = [

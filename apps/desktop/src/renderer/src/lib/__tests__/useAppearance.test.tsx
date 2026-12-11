@@ -1,5 +1,4 @@
 import { act, cleanup, renderHook } from "@testing-library/react";
-import { DESKTOP_TEXT_SIZES } from "@pwragent/shared/contracts/settings";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { DEFAULT_APPEARANCE, type AppearancePreference } from "../appearance";
 import { useAppearance } from "../useAppearance";
@@ -74,18 +73,18 @@ describe("useAppearance fonts", () => {
     const root = document.documentElement;
 
     act(() => {
-      result.current.setFonts({ editorFamily: "JetBrains Mono", editorTextSize: "lg" });
+      result.current.setFonts({ editorFamily: "JetBrains Mono", editorWeight: "bold" });
     });
     expect(result.current.appearance.fonts).toEqual({
       ...DEFAULT_APPEARANCE.fonts,
       editorFamily: "JetBrains Mono",
-      editorTextSize: "lg",
+      editorWeight: "bold",
     });
     expect(root.style.getPropertyValue("--editor-font-family")).toBe('"JetBrains Mono"');
-    expect(root.dataset.editorText).toBe("lg");
+    expect(root.dataset.editorWeight).toBe("bold");
     expect(writeConfig).toHaveBeenLastCalledWith({
       general: {
-        appearance: { fonts: { editorFamily: "JetBrains Mono", editorTextSize: "lg" } },
+        appearance: { fonts: { editorFamily: "JetBrains Mono", editorWeight: "bold" } },
       },
     });
 
@@ -118,31 +117,40 @@ describe("useAppearance fonts", () => {
     expect(writeConfig).not.toHaveBeenCalled();
   });
 
-  it("adopts every interface text-size notch another window wrote", () => {
+  it("adopts each font field another window wrote, on its own", () => {
     const { result, rerender, writeConfig } = mount(DEFAULT_APPEARANCE);
-    const root = document.documentElement;
 
-    // Through every notch and back to "md" from each end: the adoption
-    // effect names each font field, and a field it misses stays stale.
-    for (const notch of [...DESKTOP_TEXT_SIZES, "md", "xl", "md"] as const) {
-      const fonts = { ...DEFAULT_APPEARANCE.fonts, interfaceTextSize: notch };
+    // The adoption effect names each font field, and a field it misses
+    // stays stale: change one at a time and back.
+    const changes = [
+      { interfaceFamily: "Inter" },
+      { interfaceWeight: "bold" },
+      { editorFamily: "Iosevka" },
+      { editorWeight: "bold" },
+    ] as const;
+    for (const change of changes) {
+      const fonts = { ...DEFAULT_APPEARANCE.fonts, ...change };
       rerender({ snapshotPreference: { ...DEFAULT_APPEARANCE, fonts } });
-      expect(result.current.appearance.fonts, notch).toEqual(fonts);
-      expect(root.getAttribute("data-interface-text"), notch)
-        .toBe(notch === "md" ? null : notch);
+      expect(result.current.appearance.fonts, JSON.stringify(change)).toEqual(fonts);
+      rerender({ snapshotPreference: DEFAULT_APPEARANCE });
+      expect(result.current.appearance.fonts).toEqual(DEFAULT_APPEARANCE.fonts);
     }
     expect(writeConfig).not.toHaveBeenCalled();
   });
 
-  it("applies and persists the interface text size alone", () => {
-    const { result, writeConfig } = mount(DEFAULT_APPEARANCE);
+  it("scales menus with the sidebar and the editor with the transcript", () => {
+    const { result } = mount(DEFAULT_APPEARANCE);
+    const root = document.documentElement;
 
     act(() => {
-      result.current.setFonts({ interfaceTextSize: "lg" });
+      result.current.setSidebarTextSize("lg");
+      result.current.setTranscriptTextSize("xs");
     });
-    expect(document.documentElement.dataset.interfaceText).toBe("lg");
-    expect(writeConfig).toHaveBeenLastCalledWith({
-      general: { appearance: { fonts: { interfaceTextSize: "lg" } } },
-    });
+    // One attribute per axis: the stylesheet reads each one for both
+    // surfaces it now sizes.
+    expect(root.dataset.sidebarText).toBe("lg");
+    expect(root.dataset.transcriptText).toBe("xs");
+    expect(root.hasAttribute("data-interface-text")).toBe(false);
+    expect(root.hasAttribute("data-editor-text")).toBe(false);
   });
 });

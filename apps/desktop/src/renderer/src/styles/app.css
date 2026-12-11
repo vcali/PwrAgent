@@ -358,19 +358,22 @@
      it the default for the rest, such as dialog actions, instead of the
      browser's 16px. Not user-adjustable. */
   --control-text-size: 12px;
-  /* The editor's type: the markdown editors a prompt is written in (the
-     reply composer, the Star Map's compact composer). Each is a user axis
-     (Settings → General → Appearance), set through `<html data-editor-*>` like
-     the text sizes above; see the FONTS section for the overrides. The
-     family follows the interface stack until the operator picks one, and
-     14px / regular is the composer as it was tuned. */
+  /* The transcript's type, which the editors a prompt is written in (the
+     reply composer, the Star Map's compact composer) share, so what you
+     write matches what you read. Family and weight are user axes (Settings
+     → General → Appearance → Transcript font and weight), set through
+     `<html data-editor-*>`; see the FONTS section for the overrides and the
+     transcript scope. The family follows the interface stack until the
+     operator picks one. The size follows the transcript text size (its
+     notches set both); 14px is the composer as it was tuned. */
   --font-editor: var(--font-sans);
   --editor-text-size: 14px;
   --editor-font-weight: 400;
+  --editor-font-weight-medium: 500;
 
-  /* Menu text size — the interface axis (Settings → General → Appearance →
-     Menu text size): menus, select lists, context menus and
-     popovers. Their sizes differ by role (a 10px eyebrow, a 13px item, a
+  /* Menu text offset — menus, select lists, context menus and popovers
+     follow the sidebar text size (Settings → General → Appearance → Sidebar
+     text size), so the chrome around the thread list scales together. Their sizes differ by role (a 10px eyebrow, a 13px item, a
      14px picker row), so each keeps its tuned size and adds the offset:
      `calc(12px + var(--menu-text-offset))`. "md" is 0px, which draws every
      menu exactly as tuned; each notch moves every menu's text 1px. A row
@@ -378,8 +381,7 @@
      a line box at line-height 1–2 grows at most 2px per pixel of text, so
      a row that fits its text at "md" fits it at L and XL. Rows never
      shrink: the shortest already sit at the 24px target-size floor
-     (WCAG 2.5.8, audited in a11y.spec.ts). Notches live in the TEXT SIZE
-     section; `menu-text-size-contract.test.ts` lists the families. */
+     (WCAG 2.5.8, audited in a11y.spec.ts). The sidebar notches set it; `menu-text-size-contract.test.ts` lists the families. */
   --menu-text-offset: 0px;
   --menu-row-offset: 0px;
   /* Settings field rows: the label column every `.settings-field` lays its
@@ -1996,83 +1998,57 @@
    like the other axes, carries no attribute; each notch moves the
    surface 1px. The sidebar directory label derives from the sidebar
    token (see `.directory-row__title`), so the header/row hierarchy is
-   preserved at every notch. The "md" default values live with the
+   preserved at every notch. Each axis also carries a neighbour: menus
+   and popovers move with the sidebar (`--menu-text-offset`), and the
+   editor you write in moves with the transcript (`--editor-text-size`). The "md" default values live with the
    other tokens in the top-of-file `:root` block; only the notch
    overrides live here — BOTH axes' ladders, so the next axis lands in
    this section too. */
 :root[data-sidebar-text="xs"] {
   --sidebar-title-size: 11px;
+  --menu-text-offset: -2px;
 }
 
 :root[data-sidebar-text="sm"] {
   --sidebar-title-size: 12px;
+  --menu-text-offset: -1px;
 }
 
 :root[data-sidebar-text="lg"] {
   --sidebar-title-size: 14px;
-}
-
-:root[data-sidebar-text="xl"] {
-  --sidebar-title-size: 15px;
-}
-
-/* Transcript text-size notches — same contract as the sidebar axis:
-   "md" (14px) lives on the bare :root, only non-default notches carry
-   the attribute. */
-:root[data-transcript-text="xs"] {
-  --transcript-text-size: 12px;
-}
-
-:root[data-transcript-text="sm"] {
-  --transcript-text-size: 13px;
-}
-
-:root[data-transcript-text="lg"] {
-  --transcript-text-size: 15px;
-}
-
-:root[data-transcript-text="xl"] {
-  --transcript-text-size: 16px;
-}
-
-/* Editor text-size notches — same contract again: "md" (14px) lives on the
-   bare :root. Headings and code inside the editor are sized in em, so they
-   keep their proportion to the text at every notch. */
-:root[data-editor-text="xs"] {
-  --editor-text-size: 12px;
-}
-
-:root[data-editor-text="sm"] {
-  --editor-text-size: 13px;
-}
-
-:root[data-editor-text="lg"] {
-  --editor-text-size: 15px;
-}
-
-:root[data-editor-text="xl"] {
-  --editor-text-size: 16px;
-}
-
-/* Interface (menu) text-size notches — same contract: "md" carries no
-   attribute and both offsets are 0px on the bare :root. The control that
-   opens a menu belongs to its own surface and holds still. */
-:root[data-interface-text="xs"] {
-  --menu-text-offset: -2px;
-}
-
-:root[data-interface-text="sm"] {
-  --menu-text-offset: -1px;
-}
-
-:root[data-interface-text="lg"] {
   --menu-text-offset: 1px;
   --menu-row-offset: 2px;
 }
 
-:root[data-interface-text="xl"] {
+:root[data-sidebar-text="xl"] {
+  --sidebar-title-size: 15px;
   --menu-text-offset: 2px;
   --menu-row-offset: 4px;
+}
+
+/* Transcript text-size notches — same contract as the sidebar axis:
+   "md" (14px) lives on the bare :root, only non-default notches carry
+   the attribute. The editor follows the transcript, so each notch moves
+   both. Headings and code inside the editor are sized in em, so they keep
+   their proportion to the text at every notch. */
+:root[data-transcript-text="xs"] {
+  --transcript-text-size: 12px;
+  --editor-text-size: 12px;
+}
+
+:root[data-transcript-text="sm"] {
+  --transcript-text-size: 13px;
+  --editor-text-size: 13px;
+}
+
+:root[data-transcript-text="lg"] {
+  --transcript-text-size: 15px;
+  --editor-text-size: 15px;
+}
+
+:root[data-transcript-text="xl"] {
+  --transcript-text-size: 16px;
+  --editor-text-size: 16px;
 }
 
 /* =============================================================}
@@ -2080,7 +2056,9 @@
    FONTS — the operator's installed fonts
 
    Settings → General → Appearance picks a family and a weight for the
-   interface and for the editor from the fonts installed on this machine.
+   sidebar (the interface: sidebar, menus, Settings) and for the transcript
+   (the transcript and the editors) from the fonts installed on this
+   machine.
    PwrAgent ships none for it: the bundled Geist stays as the fallback
    behind a picked family, for any glyph that family lacks.
 
@@ -2098,7 +2076,13 @@
    `--font-weight-medium`. Titles and labels at 650 and up keep their own
    weight, so the hierarchy above body text survives, and `strong`
    (bolder) still reads heavier than its line. The editor has its own
-   weight, so a regular rule inside it follows that instead. */
+   weight, so a regular rule inside it follows that instead.
+
+   The transcript takes the editor's family and weight: its text inherits
+   the family, and inside it the two body weight tokens point at the
+   editor's, so every transcript rule follows the Transcript font and
+   weight without naming them. A popover the transcript opens is portalled to
+   <body> and keeps the interface font, like every menu. */
 :root[data-interface-font] {
   --font-sans: var(--interface-font-family), "Geist Sans", "Geist", "SF Pro Text", "Inter", system-ui, sans-serif;
 }
@@ -2115,6 +2099,16 @@
 
 :root[data-editor-weight="bold"] {
   --editor-font-weight: 600;
+  --editor-font-weight-medium: 600;
+}
+
+/* The launchpad shows its submitted message outside the list. */
+.transcript-list,
+.launchpad-submitted-message {
+  --font-weight-regular: var(--editor-font-weight);
+  --font-weight-medium: var(--editor-font-weight-medium);
+  font-family: var(--font-editor);
+  font-weight: var(--editor-font-weight);
 }
 
 /* Thin, themed scrollbars on every scroll container — sidebar,
@@ -55063,8 +55057,8 @@ button.details-row {
      inside the editor is top-aligned, so any surplus from a taller
      floor lands entirely below the caret line and reads as lopsided
      padding (56px produced 12px above the text and ~19.6px below).
-     So the floor follows the editor text size (Settings → General →
-     Fonts): one line, rounded down, plus the padding and border. 48px at
+     So the floor follows the editor text size (it moves with Settings →
+     General → Appearance → Transcript text size): one line, rounded down, plus the padding and border. 48px at
      the 14px default. */
   min-height: calc(round(down, var(--editor-text-size) * 1.6, 1px) + 26px);
   /* 280px is the design cap, but it is 44% of the pane at the app's own
@@ -55377,7 +55371,7 @@ button.details-row {
    `.pr-chip.composer-pr-chip` doubles the qualifier to (0,3,0) so these beat
    the shared mention rule on specificity rather than on source order.
 
-   The em height follows the editor text size (Settings → General → Appearance),
+   The em height follows the editor text size (it moves with the transcript text size),
    but the label and the draft bar do not, so the smaller notches would
    shrink the pill out from under them: 1.45em is 17.4px at XS and 18.85px
    at S, and 19px is the shortest pill that holds the 2px bar (see

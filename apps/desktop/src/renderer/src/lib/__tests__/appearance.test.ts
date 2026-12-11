@@ -120,10 +120,8 @@ describe("applyFontAttributes", () => {
     applyFontAttributes({
       interfaceFamily: "Fira Sans",
       interfaceWeight: "bold",
-      interfaceTextSize: "xl",
       editorFamily: "JetBrains Mono",
       editorWeight: "bold",
-      editorTextSize: "lg",
     });
     expect(root.style.getPropertyValue("--interface-font-family")).toBe('"Fira Sans"');
     expect(root.style.getPropertyValue("--editor-font-family")).toBe('"JetBrains Mono"');
@@ -131,10 +129,10 @@ describe("applyFontAttributes", () => {
     expect(root.hasAttribute("data-editor-font")).toBe(true);
     expect(root.dataset.interfaceWeight).toBe("bold");
     expect(root.dataset.editorWeight).toBe("bold");
-    expect(root.dataset.editorText).toBe("lg");
-    expect(root.dataset.interfaceText).toBe("xl");
 
     // The defaults are bare :root: every marker and property comes off.
+    // The retired per-role size markers never appear: menus follow the
+    // sidebar text size and the editor the transcript's.
     applyFontAttributes(DESKTOP_APPEARANCE_FONTS_DEFAULT);
     expect(root.style.getPropertyValue("--interface-font-family")).toBe("");
     expect(root.style.getPropertyValue("--editor-font-family")).toBe("");
@@ -194,13 +192,13 @@ describe("readBridgedAppearance", () => {
         editorTextSize: "xl",
       },
     };
+    // The retired per-role sizes an older build may still bridge are
+    // dropped: menus follow the sidebar size and the editor the transcript's.
     expect(readBridgedAppearance().fonts).toEqual({
       interfaceFamily: "Inter",
       interfaceWeight: "regular",
-      interfaceTextSize: "sm",
       editorFamily: "",
       editorWeight: "bold",
-      editorTextSize: "xl",
     });
 
     delete (window as BridgedWindow).__pwragentAppearance;

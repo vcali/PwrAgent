@@ -22,8 +22,8 @@ import {
   SettingsGroupLabel,
 } from "./SettingsLayout";
 
-/* One notch scale serves every text-size axis (sidebar titles, transcript
-   body, editor text, interface menus). */
+/* One notch scale serves both text-size axes (sidebar titles and menus,
+   transcript body and the editor). */
 const TEXT_SIZE_OPTIONS: Array<{
   label: string;
   value: TextSizePreference;
@@ -276,10 +276,11 @@ function fontFieldHelp(input: {
 }
 
 /**
- * The Interface group of Settings → General → Appearance: the family and
- * weight of the interface font, then each interface surface's text size,
- * each scaling only its own surface. Every change applies to the open
- * windows on the click; the controller persists only the field that moved.
+ * The Sidebar group of Settings → General → Appearance: the family, weight
+ * and text size of the sidebar, which the rest of the interface (menus,
+ * popovers, Settings) follows too. Stored as the interface font. Every change
+ * applies to the open windows on the click; the controller persists only
+ * the field that moved.
  */
 export function InterfaceTypeFields(props: {
   appearanceController: AppearanceController;
@@ -308,9 +309,9 @@ export function InterfaceTypeFields(props: {
   return (
     <>
       <SettingsField
-        label="Interface font"
-        searchKeywords={["typeface", "font family"]}
-        sub="Menus, the sidebar, Settings and transcript text. Code, paths and the terminal keep the monospace font."
+        label="Sidebar font"
+        searchKeywords={["typeface", "font family", "interface font", "menu"]}
+        sub="The sidebar, menus, Settings and the rest of the interface. The transcript has its own font below; code, paths and the terminal keep the monospace font."
         help={fontFieldHelp({
           installed,
           family: fonts.interfaceFamily,
@@ -318,7 +319,7 @@ export function InterfaceTypeFields(props: {
         })}
         control={
           <Select
-            aria-label="Interface font"
+            aria-label="Sidebar font"
             className={FONT_PICKER_CLASS}
             options={options}
             value={fonts.interfaceFamily}
@@ -330,13 +331,13 @@ export function InterfaceTypeFields(props: {
       />
       <SettingsField
         layout="trailing"
-        label="Interface weight"
-        searchKeywords={["bold"]}
-        sub="Bold draws regular interface text heavier. Titles and labels keep their own weight, so they still stand out."
+        label="Sidebar weight"
+        searchKeywords={["bold", "interface weight"]}
+        sub="Bold draws regular text in the sidebar, menus and the rest of the interface heavier. Titles and labels keep their own weight, so they still stand out."
         control={
           // No pending tracker: the window redraws on the click.
           <SegmentedControl
-            label="Interface weight"
+            label="Sidebar weight"
             options={WEIGHT_OPTIONS}
             value={fonts.interfaceWeight}
             onChange={(value) => {
@@ -347,26 +348,10 @@ export function InterfaceTypeFields(props: {
       />
       <TextSizeField
         label="Sidebar text size"
-        sub="Scales the thread and directory titles in the left sidebar. M is the tuned default; each notch moves the titles one pixel."
+        sub="Scales the thread and directory titles in the left sidebar, and the text of menus, select lists and popovers. M is the tuned default; each notch moves the text one pixel."
         value={appearance.sidebarTextSize}
         onChange={(value) => {
           controller.setSidebarTextSize(value);
-        }}
-      />
-      <TextSizeField
-        label="Transcript text size"
-        sub="Scales body text in the thread transcript — messages, plans, reviews, and prompts. M is the tuned default; each notch moves the text one pixel."
-        value={appearance.transcriptTextSize}
-        onChange={(value) => {
-          controller.setTranscriptTextSize(value);
-        }}
-      />
-      <TextSizeField
-        label="Menu text size"
-        sub="Menus, select lists, context menus and popovers. M is the tuned default; each notch moves their text one pixel."
-        value={fonts.interfaceTextSize}
-        onChange={(value) => {
-          controller.setFonts({ interfaceTextSize: value });
         }}
       />
     </>
@@ -374,9 +359,10 @@ export function InterfaceTypeFields(props: {
 }
 
 /**
- * The Editor group of Settings → General → Appearance: the family, weight
- * and size of the text you write to a thread, with a sample under all three
- * so each choice shows as it lands.
+ * The Transcript group of Settings → General → Appearance: the family,
+ * weight and text size of the thread transcript and of the reply box you
+ * write in, so what you write matches what you read. Stored as the editor
+ * font. A sample under all three shows each choice as it lands.
  */
 export function EditorTypeFields(props: {
   appearanceController: AppearanceController;
@@ -396,7 +382,7 @@ export function EditorTypeFields(props: {
     () => fontFamilyOptions({
       defaultOption: {
         value: "",
-        label: "Same as interface",
+        label: "Same as sidebar",
         description: interfaceDraws,
         leading: <FontSample family="var(--font-sans)" />,
       },
@@ -409,9 +395,9 @@ export function EditorTypeFields(props: {
   return (
     <>
       <SettingsField
-        label="Editor font"
-        searchKeywords={["typeface", "font family", "composer"]}
-        sub="The reply box and the Star Map's compact composer, where you write to a thread."
+        label="Transcript font"
+        searchKeywords={["typeface", "font family", "editor font", "composer", "reply box"]}
+        sub="Messages, plans and reviews in the thread transcript, and the reply box and Star Map composer you write in."
         help={fontFieldHelp({
           installed,
           family: fonts.editorFamily,
@@ -419,7 +405,7 @@ export function EditorTypeFields(props: {
         })}
         control={
           <Select
-            aria-label="Editor font"
+            aria-label="Transcript font"
             className={FONT_PICKER_CLASS}
             options={options}
             value={fonts.editorFamily}
@@ -431,12 +417,12 @@ export function EditorTypeFields(props: {
       />
       <SettingsField
         layout="trailing"
-        label="Editor weight"
-        searchKeywords={["bold", "composer"]}
-        sub="Bold draws the text you type heavier. Bold markdown still reads heavier than its line."
+        label="Transcript weight"
+        searchKeywords={["bold", "editor weight", "composer"]}
+        sub="Bold draws transcript text and the text you type heavier. Bold markdown still reads heavier than its line."
         control={
           <SegmentedControl
-            label="Editor weight"
+            label="Transcript weight"
             options={WEIGHT_OPTIONS}
             value={fonts.editorWeight}
             onChange={(value) => {
@@ -446,17 +432,17 @@ export function EditorTypeFields(props: {
         }
       />
       <TextSizeField
-        label="Editor text size"
-        sub="The reply box. M is the tuned default; each notch moves the text one pixel. The compact composer stays two pixels smaller."
-        value={fonts.editorTextSize}
+        label="Transcript text size"
+        sub="Scales body text in the thread transcript — messages, plans, reviews, and prompts — and the reply box you write in. M is the tuned default; each notch moves the text one pixel. The compact composer stays two pixels smaller."
+        value={controller.appearance.transcriptTextSize}
         onChange={(value) => {
-          controller.setFonts({ editorTextSize: value });
+          controller.setTranscriptTextSize(value);
         }}
       />
       {/* The editor is not on screen in Settings, so this sample reads the
           same tokens the composer does and shows each choice as it lands. */}
       <figure className="font-preview">
-        <figcaption className="font-preview__caption">Editor preview</figcaption>
+        <figcaption className="font-preview__caption">Transcript preview</figcaption>
         <p className="font-preview__sample">
           Rename the retry helper, then <strong>open a pull request</strong>{" "}
           once <code>pnpm test</code> passes.
@@ -467,7 +453,7 @@ export function EditorTypeFields(props: {
 }
 
 /**
- * The Interface and Editor groups of Settings → General → Appearance, from
+ * The Sidebar and Transcript groups of Settings → General → Appearance, from
  * one read of the installed fonts. PwrAgent ships no extra fonts: the pickers
  * offer what is installed on this machine.
  */
@@ -477,12 +463,12 @@ export function TypeSettingsGroups(props: {
   const installed = useInstalledFonts();
   return (
     <>
-      <SettingsGroupLabel>Interface</SettingsGroupLabel>
+      <SettingsGroupLabel>Sidebar</SettingsGroupLabel>
       <InterfaceTypeFields
         appearanceController={props.appearanceController}
         installed={installed}
       />
-      <SettingsGroupLabel>Editor</SettingsGroupLabel>
+      <SettingsGroupLabel>Transcript</SettingsGroupLabel>
       <EditorTypeFields
         appearanceController={props.appearanceController}
         installed={installed}

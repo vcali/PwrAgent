@@ -4,7 +4,6 @@ import { fileURLToPath } from "node:url";
 import fc from "fast-check";
 import {
   DESKTOP_FONT_WEIGHTS,
-  DESKTOP_TEXT_SIZES,
   normalizeDesktopAppearanceFonts,
 } from "@pwragent/shared/contracts/settings";
 import { afterEach, describe, expect, it } from "vitest";
@@ -58,10 +57,8 @@ const family = fc.constantFrom("", "Inter", "Fira Sans", "JetBrains Mono", "ãƒ’ã
 const fonts = fc.record({
   interfaceFamily: family,
   interfaceWeight: fc.constantFrom(...DESKTOP_FONT_WEIGHTS),
-  interfaceTextSize: fc.constantFrom(...DESKTOP_TEXT_SIZES),
   editorFamily: family,
   editorWeight: fc.constantFrom(...DESKTOP_FONT_WEIGHTS),
-  editorTextSize: fc.constantFrom(...DESKTOP_TEXT_SIZES),
 });
 
 describe("pre-paint font bootstrap", () => {

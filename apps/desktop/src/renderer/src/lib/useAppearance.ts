@@ -77,11 +77,8 @@ export function useAppearance(input: UseAppearanceInput): AppearanceController {
   // the object itself would re-run the adoption effect each time.
   const snapshotInterfaceFamily = snapshotPreference?.fonts.interfaceFamily;
   const snapshotInterfaceWeight = snapshotPreference?.fonts.interfaceWeight;
-  const snapshotInterfaceTextSize =
-    snapshotPreference?.fonts.interfaceTextSize;
   const snapshotEditorFamily = snapshotPreference?.fonts.editorFamily;
   const snapshotEditorWeight = snapshotPreference?.fonts.editorWeight;
-  const snapshotEditorTextSize = snapshotPreference?.fonts.editorTextSize;
 
   const [appearance, setAppearanceState] = useState<AppearanceState>(() => {
     const initial = snapshotPreference ?? readBridgedAppearance();
@@ -106,20 +103,16 @@ export function useAppearance(input: UseAppearanceInput): AppearanceController {
       || snapshotCalmMotion === undefined
       || snapshotInterfaceFamily === undefined
       || !snapshotInterfaceWeight
-      || !snapshotInterfaceTextSize
       || snapshotEditorFamily === undefined
       || !snapshotEditorWeight
-      || !snapshotEditorTextSize
     ) {
       return;
     }
     const snapshotFonts: FontsPreference = {
       interfaceFamily: snapshotInterfaceFamily,
       interfaceWeight: snapshotInterfaceWeight,
-      interfaceTextSize: snapshotInterfaceTextSize,
       editorFamily: snapshotEditorFamily,
       editorWeight: snapshotEditorWeight,
-      editorTextSize: snapshotEditorTextSize,
     };
     setAppearanceState((current) => {
       if (
@@ -156,10 +149,8 @@ export function useAppearance(input: UseAppearanceInput): AppearanceController {
     snapshotCalmMotion,
     snapshotInterfaceFamily,
     snapshotInterfaceWeight,
-    snapshotInterfaceTextSize,
     snapshotEditorFamily,
     snapshotEditorWeight,
-    snapshotEditorTextSize,
   ]);
 
   // Apply DOM attributes whenever the resolved appearance changes. No

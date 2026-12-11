@@ -1726,8 +1726,9 @@ describe("Tangerine Terminal theme contract", () => {
     );
     const pickerReactionRule = extractRuleBody(css, ".reaction-picker__option");
 
-    // The picker is a popover, so it follows the interface text size
-    // (Settings → General → Appearance) while the row chip follows the sidebar's.
+    // The picker is a popover, so it follows the menu offset, which the
+    // sidebar text size sets (Settings → General → Appearance), while the
+    // row chip follows the sidebar's title size.
     // The offset is 0px on the bare :root, so at the default both draw the
     // emoji at 16px.
     expect(threadReactionRule).toContain("font-size: 16px;");
@@ -2342,7 +2343,7 @@ describe("Tangerine Terminal theme contract", () => {
     expect(directoryOptionRule).toContain(
       "grid-template-columns: minmax(0, 160px) minmax(0, 1fr);",
     );
-    // 38px at the default interface text size; the row grows with the
+    // 38px at the default sidebar text size; the row grows with the
     // menu axis so larger text still fits.
     expect(directoryOptionRule).toContain(
       "min-height: calc(38px + var(--menu-row-offset));",
@@ -2378,8 +2379,8 @@ describe("Tangerine Terminal theme contract", () => {
     // editor grow past the design cap on a tall display, and dropping the
     // `vh` one brings the short-window overflow back.
     //
-    // The editor text size is an operator axis (Settings → General →
-    // Fonts), so the floor is derived from it: one line rounded DOWN, plus
+    // The editor text size moves with the transcript text size (Settings →
+    // General → Appearance), so the floor is derived from it: one line rounded DOWN, plus
     // the padding, plus the border. Rounding down is what keeps it at or
     // under the natural line at every notch; at the 14px default it is the
     // 48px above.

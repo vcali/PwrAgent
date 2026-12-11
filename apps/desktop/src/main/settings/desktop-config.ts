@@ -809,6 +809,10 @@ const LEGACY_CAPTURE_HELPER_LAST_VERSION = "1.5.2";
 const LEGACY_CAPTURE_HELPER_SHAPE = "excerpt-selector";
 const LEGACY_GROK_MANAGED_BUILDS = ["acp_agents", "grok", "managed_builds"] as const;
 const LEGACY_GROK_MANAGED_BUILD_CHANNEL = ["acp_agents", "grok", "managed_build_channel"] as const;
+// Menus now follow the sidebar text size and the editor the transcript's,
+// so these per-role sizes have no replacement key.
+const LEGACY_INTERFACE_TEXT_SIZE = ["general", "appearance", "interface_text_size"] as const;
+const LEGACY_EDITOR_TEXT_SIZE = ["general", "appearance", "editor_text_size"] as const;
 export const LEGACY_SETTINGS_RETIREMENTS: readonly LegacySettingRetirement[] = [
   // The retired selector never authorized either broader inference policy. Both default off.
   { legacy: LEGACY_CAPTURE_HELPER, keptThroughSeries: "1.6" },
@@ -816,6 +820,8 @@ export const LEGACY_SETTINGS_RETIREMENTS: readonly LegacySettingRetirement[] = [
   // PwrAgent retired its custom Grok Build fork in favor of SpaceXAI's official release.
   { legacy: LEGACY_GROK_MANAGED_BUILDS, keptThroughSeries: "1.6" },
   { legacy: LEGACY_GROK_MANAGED_BUILD_CHANNEL, keptThroughSeries: "1.6" },
+  { legacy: LEGACY_INTERFACE_TEXT_SIZE, keptThroughSeries: "1.6" },
+  { legacy: LEGACY_EDITOR_TEXT_SIZE, keptThroughSeries: "1.6" },
   { ...LEGACY_EXPERIMENTAL_MARKDOWN_KEYS.incrementalRendering, keptThroughSeries: "1.5" },
   { ...LEGACY_EXPERIMENTAL_MARKDOWN_KEYS.mathRendering, keptThroughSeries: "1.5" },
   {
@@ -1551,11 +1557,6 @@ export function desktopSettingsPatchToEdits(
       DESKTOP_FONT_WEIGHT_DEFAULT,
     );
     writeFontKey(
-      "interface_text_size",
-      fontsPatch.interfaceTextSize,
-      DESKTOP_TEXT_SIZE_DEFAULT,
-    );
-    writeFontKey(
       "editor_font",
       fontsPatch.editorFamily === undefined
         ? undefined
@@ -1566,11 +1567,6 @@ export function desktopSettingsPatchToEdits(
       "editor_font_weight",
       fontsPatch.editorWeight,
       DESKTOP_FONT_WEIGHT_DEFAULT,
-    );
-    writeFontKey(
-      "editor_text_size",
-      fontsPatch.editorTextSize,
-      DESKTOP_TEXT_SIZE_DEFAULT,
     );
   }
 
@@ -4205,14 +4201,10 @@ function readAppearanceFonts(
   if (typeof interfaceWeight === "string" && isDesktopFontWeight(interfaceWeight)) {
     fonts.interfaceWeight = interfaceWeight;
   }
-  const interfaceTextSize = readTextSize(table.interface_text_size);
-  if (interfaceTextSize) fonts.interfaceTextSize = interfaceTextSize;
   const editorWeight = table.editor_font_weight;
   if (typeof editorWeight === "string" && isDesktopFontWeight(editorWeight)) {
     fonts.editorWeight = editorWeight;
   }
-  const editorTextSize = readTextSize(table.editor_text_size);
-  if (editorTextSize) fonts.editorTextSize = editorTextSize;
   return Object.keys(fonts).length > 0 ? fonts : undefined;
 }
 
