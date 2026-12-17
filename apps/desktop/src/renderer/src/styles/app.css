@@ -341,6 +341,10 @@
      directly; directory labels derive from it (−1px) so the hierarchy
      holds at every notch. */
   --sidebar-title-size: 13px;
+  /* Thread and directory titles: semibold by default, a step above the
+     rest of the interface. Settings → General → Appearance → Sidebar
+     title weight moves it to regular (see the notch overrides below). */
+  --sidebar-title-weight: 600;
 
   /* Transcript body size — the second user-adjustable text-size axis
      (Settings → General → Appearance → Transcript text size). 14px is
@@ -2010,6 +2014,13 @@
 
 :root[data-sidebar-text="xl"] {
   --sidebar-title-size: 15px;
+}
+
+/* Sidebar title weight — "semibold" (600) lives on the bare :root; only
+   "regular" carries the attribute. It reads the regular token, so the
+   interface's Bold weight still lifts it to 600. */
+:root[data-sidebar-title-weight="regular"] {
+  --sidebar-title-weight: var(--font-weight-regular);
 }
 
 /* Transcript text-size notches — same contract as the sidebar axis:
@@ -9779,9 +9790,10 @@ button.stack-display__thread,
      can move it ±2px from Settings → General → Appearance (the old
      15px lives at the "XL" notch). Weight stays 600 at every notch:
      scaling weight with size made the large notches read as bold-on-
-     bold again. */
+     bold again. The weight itself is the operator's: semibold by default,
+     regular via `--sidebar-title-weight`. */
   font-size: var(--sidebar-title-size);
-  font-weight: 600;
+  font-weight: var(--sidebar-title-weight);
   line-height: 1.25;
 }
 
@@ -9822,7 +9834,7 @@ button.stack-display__thread,
   color: var(--text-primary);
   font: inherit;
   font-size: var(--sidebar-title-size);
-  font-weight: 600;
+  font-weight: var(--sidebar-title-weight);
   line-height: 1.25;
   outline: 1px solid var(--focus-ring);
   outline-offset: -2px;

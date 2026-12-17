@@ -239,6 +239,11 @@ export function applyFontAttributes(fonts: FontsPreference): void {
       ? undefined
       : fonts.interfaceTextSize,
   );
+  applyOptionalAttribute(
+    root,
+    "data-sidebar-title-weight",
+    fonts.sidebarTitleWeight === "regular" ? "regular" : undefined,
+  );
 }
 
 /** Whether `applyAppearanceAttributes` (or the pre-paint bootstrap) has

@@ -79,6 +79,8 @@ export function useAppearance(input: UseAppearanceInput): AppearanceController {
   const snapshotInterfaceWeight = snapshotPreference?.fonts.interfaceWeight;
   const snapshotInterfaceTextSize =
     snapshotPreference?.fonts.interfaceTextSize;
+  const snapshotSidebarTitleWeight =
+    snapshotPreference?.fonts.sidebarTitleWeight;
   const snapshotEditorFamily = snapshotPreference?.fonts.editorFamily;
   const snapshotEditorWeight = snapshotPreference?.fonts.editorWeight;
   const snapshotEditorTextSize = snapshotPreference?.fonts.editorTextSize;
@@ -107,6 +109,7 @@ export function useAppearance(input: UseAppearanceInput): AppearanceController {
       || snapshotInterfaceFamily === undefined
       || !snapshotInterfaceWeight
       || !snapshotInterfaceTextSize
+      || !snapshotSidebarTitleWeight
       || snapshotEditorFamily === undefined
       || !snapshotEditorWeight
       || !snapshotEditorTextSize
@@ -117,6 +120,7 @@ export function useAppearance(input: UseAppearanceInput): AppearanceController {
       interfaceFamily: snapshotInterfaceFamily,
       interfaceWeight: snapshotInterfaceWeight,
       interfaceTextSize: snapshotInterfaceTextSize,
+      sidebarTitleWeight: snapshotSidebarTitleWeight,
       editorFamily: snapshotEditorFamily,
       editorWeight: snapshotEditorWeight,
       editorTextSize: snapshotEditorTextSize,
@@ -157,6 +161,7 @@ export function useAppearance(input: UseAppearanceInput): AppearanceController {
     snapshotInterfaceFamily,
     snapshotInterfaceWeight,
     snapshotInterfaceTextSize,
+    snapshotSidebarTitleWeight,
     snapshotEditorFamily,
     snapshotEditorWeight,
     snapshotEditorTextSize,

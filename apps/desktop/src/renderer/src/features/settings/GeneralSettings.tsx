@@ -6,6 +6,7 @@ import {
   type DesktopColorTheme,
   type DesktopContextMoonStyle,
   type DesktopSettingsSnapshot,
+  type DesktopSidebarTitleWeight,
 } from "@pwragent/shared/contracts/settings";
 import {
   DEFAULT_RATE_LIMIT_AUTO_CONTINUE,
@@ -34,6 +35,14 @@ import { DensityPicker } from "./DensityPicker";
 import { AlertNumberField } from "./PricingSettings";
 import { FontSettings, TextSizeField } from "./FontSettings";
 import { sourceBadge } from "./settings-fields";
+
+const SIDEBAR_TITLE_WEIGHT_OPTIONS: Array<{
+  label: string;
+  value: DesktopSidebarTitleWeight;
+}> = [
+  { label: "Semibold", value: "semibold" },
+  { label: "Regular", value: "regular" },
+];
 
 const CONTEXT_MOON_OPTIONS: Array<{
   label: string;
@@ -458,6 +467,25 @@ export function GeneralSettings(props: {
               onChange={(value) => {
                 props.appearanceController?.setSidebarTextSize(value);
               }}
+            />
+            <SettingsField
+              layout="trailing"
+              label="Sidebar title weight"
+              searchKeywords={["bold", "font weight", "thread titles"]}
+              sub="Semibold sets thread and directory titles a step above the rest of the interface. Regular draws them at the weight of the text around them."
+              control={
+                // No pending tracker: the sidebar redraws on the click.
+                <SegmentedControl
+                  label="Sidebar title weight"
+                  options={SIDEBAR_TITLE_WEIGHT_OPTIONS}
+                  value={appearance.fonts.sidebarTitleWeight}
+                  onChange={(value) => {
+                    props.appearanceController?.setFonts({
+                      sidebarTitleWeight: value,
+                    });
+                  }}
+                />
+              }
             />
             <TextSizeField
               label="Transcript text size"

@@ -4,6 +4,7 @@ import {
   DESKTOP_APPEARANCE_FONTS_DEFAULT,
   DESKTOP_FONT_FAMILY_MAX_LENGTH,
   DESKTOP_FONT_WEIGHTS,
+  DESKTOP_SIDEBAR_TITLE_WEIGHTS,
   DESKTOP_TEXT_SIZES,
   normalizeDesktopAppearanceFonts,
   normalizeDesktopFontFamily,
@@ -80,7 +81,11 @@ describe("desktop appearance fonts", () => {
   it("fills every field from any value, keeping only what each accepts", () => {
     const field = fc.oneof(
       anyName,
-      fc.constantFrom(...DESKTOP_FONT_WEIGHTS, ...DESKTOP_TEXT_SIZES),
+      fc.constantFrom(
+        ...DESKTOP_FONT_WEIGHTS,
+        ...DESKTOP_SIDEBAR_TITLE_WEIGHTS,
+        ...DESKTOP_TEXT_SIZES,
+      ),
       fc.anything(),
     );
     const raw = fc.oneof(
@@ -90,6 +95,7 @@ describe("desktop appearance fonts", () => {
           interfaceFamily: field,
           interfaceWeight: field,
           interfaceTextSize: field,
+          sidebarTitleWeight: field,
           editorFamily: field,
           editorWeight: field,
           editorTextSize: field,
@@ -108,6 +114,7 @@ describe("desktop appearance fonts", () => {
         expect(DESKTOP_FONT_WEIGHTS).toContain(fonts.interfaceWeight);
         expect(DESKTOP_FONT_WEIGHTS).toContain(fonts.editorWeight);
         expect(DESKTOP_TEXT_SIZES).toContain(fonts.interfaceTextSize);
+        expect(DESKTOP_SIDEBAR_TITLE_WEIGHTS).toContain(fonts.sidebarTitleWeight);
         expect(DESKTOP_TEXT_SIZES).toContain(fonts.editorTextSize);
 
         // A normalized value is its own normalization, and compares equal to
@@ -125,6 +132,7 @@ describe("desktop appearance fonts", () => {
       interfaceFamily: fc.constantFrom("", "Inter", "Fira Sans"),
       interfaceWeight: fc.constantFrom(...DESKTOP_FONT_WEIGHTS),
       interfaceTextSize: fc.constantFrom(...DESKTOP_TEXT_SIZES),
+      sidebarTitleWeight: fc.constantFrom(...DESKTOP_SIDEBAR_TITLE_WEIGHTS),
       editorFamily: fc.constantFrom("", "Inter", "JetBrains Mono"),
       editorWeight: fc.constantFrom(...DESKTOP_FONT_WEIGHTS),
       editorTextSize: fc.constantFrom(...DESKTOP_TEXT_SIZES),

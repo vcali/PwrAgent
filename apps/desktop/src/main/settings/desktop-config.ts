@@ -158,8 +158,10 @@ import {
   isDesktopTextSize,
   isDesktopContextMoonStyle,
   isDesktopFontWeight,
+  isDesktopSidebarTitleWeight,
   normalizeDesktopFontFamily,
   DESKTOP_FONT_WEIGHT_DEFAULT,
+  DESKTOP_SIDEBAR_TITLE_WEIGHT_DEFAULT,
   isDesktopCodexProfileModel,
   isDesktopFederationMode,
   isDesktopHotCpuProfileStartDelayMs,
@@ -1548,6 +1550,11 @@ export function desktopSettingsPatchToEdits(
       "interface_text_size",
       fontsPatch.interfaceTextSize,
       DESKTOP_TEXT_SIZE_DEFAULT,
+    );
+    writeFontKey(
+      "sidebar_title_weight",
+      fontsPatch.sidebarTitleWeight,
+      DESKTOP_SIDEBAR_TITLE_WEIGHT_DEFAULT,
     );
     writeFontKey(
       "editor_font",
@@ -4191,6 +4198,13 @@ function readAppearanceFonts(
   }
   const interfaceTextSize = readTextSize(table.interface_text_size);
   if (interfaceTextSize) fonts.interfaceTextSize = interfaceTextSize;
+  const sidebarTitleWeight = table.sidebar_title_weight;
+  if (
+    typeof sidebarTitleWeight === "string"
+    && isDesktopSidebarTitleWeight(sidebarTitleWeight)
+  ) {
+    fonts.sidebarTitleWeight = sidebarTitleWeight;
+  }
   const editorWeight = table.editor_font_weight;
   if (typeof editorWeight === "string" && isDesktopFontWeight(editorWeight)) {
     fonts.editorWeight = editorWeight;
