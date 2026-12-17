@@ -184,7 +184,7 @@ export function FontSettings(props: { appearanceController: AppearanceController
       <div className="settings-fields">
         <SettingsField
           label="Interface font"
-          sub="Menus, the sidebar, Settings and transcript text. Code, paths and the terminal keep the monospace font. Sidebar and transcript text sizes are under Appearance."
+          sub="Menus, the sidebar, Settings and transcript labels. Code, paths and the terminal keep the monospace font. Sidebar and transcript text sizes are under Appearance."
           help={listHelp}
           control={
             <Select
@@ -223,7 +223,7 @@ export function FontSettings(props: { appearanceController: AppearanceController
         />
         <SettingsField
           label="Editor font"
-          sub="The reply box and the Star Map's compact composer, where you write to a thread."
+          sub="The reply box and the Star Map's compact composer, where you write to a thread, and the transcript's messages, plans and reasoning, where you read it."
           help={listHelp}
           control={
             <Select

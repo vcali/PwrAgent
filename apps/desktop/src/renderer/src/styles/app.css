@@ -369,6 +369,13 @@
      family follows the interface stack until the operator picks one, and
      14px / regular is the composer as it was tuned. */
   --font-editor: var(--font-sans);
+  /* Transcript prose (messages, plans, reviews, reasoning, questions) is
+     set in the editor's family, so the text a prompt is written in and the
+     text the thread reads back in match. It follows the interface stack
+     until the operator picks an editor font. Code keeps `--font-mono`;
+     transcript labels and chrome keep `--font-sans`. Size stays the
+     transcript axis, weight stays the interface's. */
+  --font-transcript: var(--font-editor);
   --editor-text-size: 14px;
   --editor-font-weight: 400;
 
@@ -37483,6 +37490,7 @@ button.thread-todos-panel__row-main:is(:hover, :focus-visible)
   margin: 8px 0 0;
   color: var(--text-secondary);
   font-size: var(--transcript-text-size);
+  font-family: var(--font-transcript);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
@@ -37727,6 +37735,7 @@ a.transcript-message__messaging-origin:focus-visible {
      inherits. Line-height stays relative so every notch keeps its
      rhythm. */
   font-size: var(--transcript-text-size);
+  font-family: var(--font-transcript);
   line-height: 1.6;
 }
 
@@ -45131,6 +45140,7 @@ div.composer-error-row__toggle {
 .transcript-plan__summary {
   color: var(--text-primary);
   font-size: var(--transcript-text-size);
+  font-family: var(--font-transcript);
   font-weight: 600;
   line-height: 1.4;
 }
@@ -45139,6 +45149,7 @@ div.composer-error-row__toggle {
   margin-top: 6px;
   color: var(--text-secondary);
   font-size: var(--transcript-text-size);
+  font-family: var(--font-transcript);
   line-height: 1.45;
 }
 
@@ -45193,6 +45204,7 @@ div.composer-error-row__toggle {
   min-width: 0;
   color: var(--text-primary);
   font-size: var(--transcript-text-size);
+  font-family: var(--font-transcript);
   line-height: 1.45;
   overflow-wrap: anywhere;
 }
@@ -45255,6 +45267,7 @@ div.composer-error-row__toggle {
   margin-top: 8px;
   color: var(--text-secondary);
   font-size: var(--transcript-text-size);
+  font-family: var(--font-transcript);
   line-height: 1.5;
 }
 
@@ -46722,6 +46735,7 @@ div.composer-error-row__toggle {
   margin: 0;
   color: var(--text-primary);
   font-size: var(--transcript-text-size);
+  font-family: var(--font-transcript);
   line-height: 1.5;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -46738,6 +46752,7 @@ div.composer-error-row__toggle {
   padding-left: 20px;
   color: var(--text-secondary);
   font-size: var(--transcript-text-size);
+  font-family: var(--font-transcript);
   line-height: 1.5;
 }
 
@@ -46809,6 +46824,7 @@ div.composer-error-row__toggle {
   align-items: center;
   gap: 8px;
   font-size: var(--transcript-text-size);
+  font-family: var(--font-transcript);
   font-weight: 650;
   line-height: 1.35;
   overflow-wrap: anywhere;
@@ -47226,6 +47242,7 @@ div.composer-error-row__toggle {
   gap: 8px;
   color: var(--text-secondary);
   font-size: calc(var(--transcript-text-size) - 1px);
+  font-family: var(--font-transcript);
   font-weight: var(--font-weight-regular);
   line-height: 1.45;
 }
@@ -73822,6 +73839,7 @@ button.usage-timeline__legend-item[aria-pressed="true"] { background: var(--bg-r
   margin: 0;
   color: var(--text-secondary);
   font-size: calc(var(--transcript-text-size) - 1.5px);
+  font-family: var(--font-transcript);
   line-height: 1.5;
 }
 
@@ -73943,6 +73961,7 @@ button.usage-timeline__legend-item[aria-pressed="true"] { background: var(--bg-r
   min-height: 24px;
   color: var(--text-muted);
   font-size: calc(var(--transcript-text-size) - 1px);
+  font-family: var(--font-transcript);
   font-variant-numeric: tabular-nums;
 }
 
@@ -73958,6 +73977,7 @@ button.usage-timeline__legend-item[aria-pressed="true"] { background: var(--bg-r
   white-space: nowrap;
   color: var(--text-subtle);
   font-size: calc(var(--transcript-text-size) - 1.5px);
+  font-family: var(--font-transcript);
   font-weight: var(--font-weight-regular);
 }
 
@@ -73977,6 +73997,7 @@ button.usage-timeline__legend-item[aria-pressed="true"] { background: var(--bg-r
   background: color-mix(in srgb, var(--text-primary) 2.5%, transparent);
   color: var(--text-secondary);
   font-size: calc(var(--transcript-text-size) - 1px);
+  font-family: var(--font-transcript);
   line-height: var(--transcript-reasoning-line-height);
 }
 
@@ -74069,6 +74090,7 @@ button.usage-timeline__legend-item[aria-pressed="true"] { background: var(--bg-r
   margin: 0;
   color: var(--text-secondary);
   font-size: calc(var(--transcript-text-size) - 1.5px);
+  font-family: var(--font-transcript);
   line-height: 1.5;
 }
 

@@ -70,7 +70,7 @@ The renderer bundles both faces (`styles/fonts.css`), and the tokens in `styles/
 
 Read the stacks through `var(--font-sans)` and `var(--font-mono)`. See [UI-THEME.md](../UI-THEME.md) for why the sans is named `Geist Sans`.
 
-The operator can replace the sans with any installed family, and pick a separate editor family, under Settings → General → Fonts. Design against the default stack, and never hard-code a family: a rule that names one ignores that choice. Writing surfaces read `var(--font-editor)`. See [UI-THEME.md](../UI-THEME.md#operator-fonts).
+The operator can replace the sans with any installed family, and pick a separate editor family, under Settings → General → Fonts. Design against the default stack, and never hard-code a family: a rule that names one ignores that choice. Writing surfaces read `var(--font-editor)`; transcript prose (message text, plans, reviews, reasoning, question answers) reads `var(--font-transcript)`, which follows the editor family, while transcript labels and chrome stay on the sans. See [UI-THEME.md](../UI-THEME.md#operator-fonts).
 
 ### Type Scale
 

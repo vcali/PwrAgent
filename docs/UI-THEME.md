@@ -638,6 +638,16 @@ bootstrap as the theme:
   weight instead.
 - Read `--font-editor`, `--editor-text-size` and `--editor-font-weight` in
   any new surface the operator writes into.
+- Transcript prose reads `--font-transcript`, which is `var(--font-editor)`:
+  the editor family draws both the prompt being written and the thread
+  being read, and an unpicked editor family still follows the interface
+  font. Only the family follows; transcript size stays
+  `--transcript-text-size` and weight stays the interface's. Labels,
+  toggles and status lines in the transcript keep `--font-sans`, and code
+  keeps `--font-mono`. A new transcript body surface sets
+  `font-family: var(--font-transcript)` beside its
+  `--transcript-text-size`; `transcript-font-contract.test.ts` fails on one
+  that does not.
 - The interface text size (`<html data-interface-text>`) scales menus,
   select lists, context menus and popovers, not the control that opens one.
   Their sizes differ by role, so a menu keeps its tuned size and adds an
