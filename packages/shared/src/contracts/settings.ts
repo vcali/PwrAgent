@@ -525,6 +525,18 @@ export type DesktopFontWeight = (typeof DESKTOP_FONT_WEIGHTS)[number];
 export const DESKTOP_FONT_WEIGHT_DEFAULT: DesktopFontWeight = "regular";
 
 /**
+ * The weight of the sidebar's thread and directory titles. "semibold" (600)
+ * is the tuned default that sets titles a step above the rest of the
+ * interface; "regular" draws them at the interface's regular weight, so the
+ * sidebar reads as quietly as the text around it.
+ */
+export const DESKTOP_SIDEBAR_TITLE_WEIGHTS = ["semibold", "regular"] as const;
+export type DesktopSidebarTitleWeight =
+  (typeof DESKTOP_SIDEBAR_TITLE_WEIGHTS)[number];
+export const DESKTOP_SIDEBAR_TITLE_WEIGHT_DEFAULT: DesktopSidebarTitleWeight =
+  "semibold";
+
+/**
  * The operator's font choices for the app's two type roles, from fonts
  * installed on their machine. PwrAgent ships no font for this: a family is
  * a name `queryLocalFonts()` lists, and an empty one keeps the bundled
@@ -537,9 +549,9 @@ export const DESKTOP_FONT_WEIGHT_DEFAULT: DesktopFontWeight = "regular";
  *   follows the interface font.
  *
  * Persisted flat in `[general.appearance]` as `interface_font`,
- * `interface_font_weight`, `interface_text_size`, `editor_font`,
- * `editor_font_weight` and `editor_text_size`; a default value is never
- * written.
+ * `interface_font_weight`, `interface_text_size`, `sidebar_title_weight`,
+ * `editor_font`, `editor_font_weight` and `editor_text_size`; a default
+ * value is never written.
  */
 export type DesktopAppearanceFonts = {
   interfaceFamily: string;
@@ -547,6 +559,10 @@ export type DesktopAppearanceFonts = {
   /** Same notches again, for the text of menus, select lists, context
    *  menus and popovers; "md" draws each at the size it was tuned at. */
   interfaceTextSize: DesktopTextSize;
+  /** The sidebar's thread and directory titles. Shown under Appearance,
+   *  beside the sidebar text size, but carried here with the other weights
+   *  so it reaches every window before first paint the same way. */
+  sidebarTitleWeight: DesktopSidebarTitleWeight;
   editorFamily: string;
   editorWeight: DesktopFontWeight;
   /** Same notches as the other text-size axes; "md" is the editor's 14px. */
@@ -557,6 +573,7 @@ export const DESKTOP_APPEARANCE_FONTS_DEFAULT: Readonly<DesktopAppearanceFonts> 
   interfaceFamily: "",
   interfaceWeight: DESKTOP_FONT_WEIGHT_DEFAULT,
   interfaceTextSize: DESKTOP_TEXT_SIZE_DEFAULT,
+  sidebarTitleWeight: DESKTOP_SIDEBAR_TITLE_WEIGHT_DEFAULT,
   editorFamily: "",
   editorWeight: DESKTOP_FONT_WEIGHT_DEFAULT,
   editorTextSize: DESKTOP_TEXT_SIZE_DEFAULT,
@@ -626,6 +643,11 @@ export function normalizeDesktopAppearanceFonts(
     interfaceFamily: normalizeDesktopFontFamily(raw.interfaceFamily),
     interfaceWeight: weight(raw.interfaceWeight),
     interfaceTextSize: textSize(raw.interfaceTextSize),
+    sidebarTitleWeight:
+      typeof raw.sidebarTitleWeight === "string"
+      && isDesktopSidebarTitleWeight(raw.sidebarTitleWeight)
+        ? raw.sidebarTitleWeight
+        : DESKTOP_SIDEBAR_TITLE_WEIGHT_DEFAULT,
     editorFamily: normalizeDesktopFontFamily(raw.editorFamily),
     editorWeight: weight(raw.editorWeight),
     editorTextSize: textSize(raw.editorTextSize),
@@ -640,6 +662,7 @@ export function sameDesktopAppearanceFonts(
     left.interfaceFamily === right.interfaceFamily
     && left.interfaceWeight === right.interfaceWeight
     && left.interfaceTextSize === right.interfaceTextSize
+    && left.sidebarTitleWeight === right.sidebarTitleWeight
     && left.editorFamily === right.editorFamily
     && left.editorWeight === right.editorWeight
     && left.editorTextSize === right.editorTextSize
@@ -3682,6 +3705,14 @@ export function isDesktopTextSize(value: string): value is DesktopTextSize {
 
 export function isDesktopFontWeight(value: string): value is DesktopFontWeight {
   return DESKTOP_FONT_WEIGHTS.includes(value as DesktopFontWeight);
+}
+
+export function isDesktopSidebarTitleWeight(
+  value: string,
+): value is DesktopSidebarTitleWeight {
+  return DESKTOP_SIDEBAR_TITLE_WEIGHTS.includes(
+    value as DesktopSidebarTitleWeight,
+  );
 }
 
 export function isDesktopContextMoonStyle(

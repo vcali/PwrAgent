@@ -3999,6 +3999,7 @@ describe("DesktopSettingsService", () => {
       interfaceFamily: "Fira Sans",
       interfaceWeight: "bold",
       interfaceTextSize: "xl",
+      sidebarTitleWeight: "regular",
       editorFamily: "JetBrains Mono",
       editorWeight: "bold",
       editorTextSize: "lg",
@@ -4011,6 +4012,7 @@ describe("DesktopSettingsService", () => {
     expect(written).toContain('interface_font = "Fira Sans"');
     expect(written).toContain('interface_font_weight = "bold"');
     expect(written).toContain('interface_text_size = "xl"');
+    expect(written).toContain('sidebar_title_weight = "regular"');
     expect(written).toContain('editor_font = "JetBrains Mono"');
     expect(written).toContain('editor_font_weight = "bold"');
     expect(written).toContain('editor_text_size = "lg"');
@@ -4035,6 +4037,7 @@ describe("DesktopSettingsService", () => {
       "interface_font",
       "interface_font_weight",
       "interface_text_size",
+      "sidebar_title_weight",
       "editor_font",
       "editor_font_weight",
       "editor_text_size",
@@ -4083,6 +4086,63 @@ describe("DesktopSettingsService", () => {
       // The pre-paint bootstrap reads the same value from the same file.
       expect(readBootstrapAppearance(configPath).fonts, notch).toEqual(expected);
     }
+  });
+
+  it("keeps semibold sidebar titles unwritten and round-trips regular", async () => {
+    const root = createTempRoot();
+    const configPath = path.join(root, "config.toml");
+    fs.writeFileSync(
+      configPath,
+      '[general.appearance]\n# keep me\ntheme = "dark"\n',
+    );
+    const service = new DesktopSettingsService({
+      configPath,
+      env: {},
+      secretStore: new MemoryDesktopSecretStore(),
+    });
+
+    // A profile that never chose reads semibold, today's look.
+    expect(
+      (await service.readSettingsProjection()).general.appearance.fonts?.value
+        .sidebarTitleWeight,
+    ).toBe("semibold");
+    expect(readBootstrapAppearance(configPath).fonts.sidebarTitleWeight).toBe(
+      "semibold",
+    );
+
+    for (const weight of ["regular", "semibold", "regular", "semibold"] as const) {
+      await service.writeConfigPatchTargeted({
+        general: { appearance: { fonts: { sidebarTitleWeight: weight } } },
+      });
+      const written = fs.readFileSync(configPath, "utf8");
+      if (weight === "semibold") {
+        expect(written, weight).not.toContain("sidebar_title_weight");
+      } else {
+        expect(written, weight).toContain('sidebar_title_weight = "regular"');
+      }
+      expect(written, weight).toContain("# keep me");
+      expect(written, weight).toContain('theme = "dark"');
+
+      const expected = {
+        ...DESKTOP_APPEARANCE_FONTS_DEFAULT,
+        sidebarTitleWeight: weight,
+      };
+      expect(
+        (await service.readSettingsProjection()).general.appearance.fonts?.value,
+        weight,
+      ).toEqual(expected);
+      expect(readBootstrapAppearance(configPath).fonts, weight).toEqual(expected);
+    }
+
+    // A hand-edited value it does not know keeps the default.
+    fs.writeFileSync(
+      configPath,
+      '[general.appearance]\nsidebar_title_weight = "heavy"\n',
+    );
+    expect(
+      (await service.readSettingsProjection()).general.appearance.fonts?.value
+        .sidebarTitleWeight ?? "semibold",
+    ).toBe("semibold");
   });
 
   it("reads a hand-edited font key it can use and ignores one it cannot", async () => {

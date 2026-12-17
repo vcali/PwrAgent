@@ -5,7 +5,10 @@ import {
   useState,
   type CSSProperties,
 } from "react";
-import type { DesktopFontWeight } from "@pwragent/shared/contracts/settings";
+import type {
+  DesktopFontWeight,
+  DesktopSidebarTitleWeight,
+} from "@pwragent/shared/contracts/settings";
 import { Select, type SelectOption } from "../../components/Select";
 import { cssFontFamilyString } from "../../lib/appearance";
 import {
@@ -33,6 +36,14 @@ const TEXT_SIZE_OPTIONS: Array<{
   { label: "M", value: "md" },
   { label: "L", value: "lg" },
   { label: "XL", value: "xl" },
+];
+
+const SIDEBAR_TITLE_WEIGHT_OPTIONS: Array<{
+  label: string;
+  value: DesktopSidebarTitleWeight;
+}> = [
+  { label: "Semibold", value: "semibold" },
+  { label: "Regular", value: "regular" },
 ];
 
 /* One field per text-size axis — a shared control so a radiogroup fix
@@ -353,6 +364,23 @@ export function InterfaceTypeFields(props: {
         onChange={(value) => {
           controller.setSidebarTextSize(value);
         }}
+      />
+      <SettingsField
+        layout="trailing"
+        label="Sidebar title weight"
+        searchKeywords={["bold", "font weight", "thread titles"]}
+        sub="Semibold sets thread and directory titles a step above the rest of the interface. Regular draws them at the weight of the text around them."
+        control={
+          // No pending tracker: the sidebar redraws on the click.
+          <SegmentedControl
+            label="Sidebar title weight"
+            options={SIDEBAR_TITLE_WEIGHT_OPTIONS}
+            value={fonts.sidebarTitleWeight}
+            onChange={(value) => {
+              controller.setFonts({ sidebarTitleWeight: value });
+            }}
+          />
+        }
       />
       <TextSizeField
         label="Transcript text size"

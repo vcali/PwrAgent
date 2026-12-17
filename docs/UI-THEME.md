@@ -648,6 +648,13 @@ bootstrap as the theme:
   XL and never shrink below the 24px target-size floor. A new menu family
   joins the list in `menu-text-size-contract.test.ts`, which fails on a
   literal size or row height in a listed family.
+- Sidebar thread and directory titles read `--sidebar-title-weight`: 600 on
+  the bare `:root`, and `var(--font-weight-regular)` under
+  `<html data-sidebar-title-weight="regular">`. The control sits under
+  Settings → General → Appearance → Sidebar title weight, beside the
+  sidebar text size, but persists with the fonts as `sidebar_title_weight`
+  (written only when not semibold) so it rides the same first-paint
+  bootstrap.
 
 To prove which font drew a node, use CDP `CSS.getPlatformFontsForNode`. `document.fonts.check()` answers true for a family no face in the set matches.
 

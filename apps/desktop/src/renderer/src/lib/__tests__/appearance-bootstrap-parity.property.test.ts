@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import fc from "fast-check";
 import {
   DESKTOP_FONT_WEIGHTS,
+  DESKTOP_SIDEBAR_TITLE_WEIGHTS,
   DESKTOP_TEXT_SIZES,
   normalizeDesktopAppearanceFonts,
 } from "@pwragent/shared/contracts/settings";
@@ -59,6 +60,7 @@ const fonts = fc.record({
   interfaceFamily: family,
   interfaceWeight: fc.constantFrom(...DESKTOP_FONT_WEIGHTS),
   interfaceTextSize: fc.constantFrom(...DESKTOP_TEXT_SIZES),
+  sidebarTitleWeight: fc.constantFrom(...DESKTOP_SIDEBAR_TITLE_WEIGHTS),
   editorFamily: family,
   editorWeight: fc.constantFrom(...DESKTOP_FONT_WEIGHTS),
   editorTextSize: fc.constantFrom(...DESKTOP_TEXT_SIZES),

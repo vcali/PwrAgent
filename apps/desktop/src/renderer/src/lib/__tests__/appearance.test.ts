@@ -21,6 +21,7 @@ afterEach(() => {
     "data-interface-font",
     "data-interface-weight",
     "data-interface-text",
+    "data-sidebar-title-weight",
     "data-editor-font",
     "data-editor-weight",
     "data-editor-text",
@@ -121,6 +122,7 @@ describe("applyFontAttributes", () => {
       interfaceFamily: "Fira Sans",
       interfaceWeight: "bold",
       interfaceTextSize: "xl",
+      sidebarTitleWeight: "regular",
       editorFamily: "JetBrains Mono",
       editorWeight: "bold",
       editorTextSize: "lg",
@@ -133,6 +135,7 @@ describe("applyFontAttributes", () => {
     expect(root.dataset.editorWeight).toBe("bold");
     expect(root.dataset.editorText).toBe("lg");
     expect(root.dataset.interfaceText).toBe("xl");
+    expect(root.dataset.sidebarTitleWeight).toBe("regular");
 
     // The defaults are bare :root: every marker and property comes off.
     applyFontAttributes(DESKTOP_APPEARANCE_FONTS_DEFAULT);
@@ -142,6 +145,7 @@ describe("applyFontAttributes", () => {
       "data-interface-font",
       "data-interface-weight",
       "data-interface-text",
+      "data-sidebar-title-weight",
       "data-editor-font",
       "data-editor-weight",
       "data-editor-text",
@@ -189,6 +193,7 @@ describe("readBridgedAppearance", () => {
         interfaceFamily: "Inter",
         interfaceWeight: "heavy",
         interfaceTextSize: "sm",
+        sidebarTitleWeight: "regular",
         editorFamily: ".SF NS",
         editorWeight: "bold",
         editorTextSize: "xl",
@@ -198,6 +203,7 @@ describe("readBridgedAppearance", () => {
       interfaceFamily: "Inter",
       interfaceWeight: "regular",
       interfaceTextSize: "sm",
+      sidebarTitleWeight: "regular",
       editorFamily: "",
       editorWeight: "bold",
       editorTextSize: "xl",
