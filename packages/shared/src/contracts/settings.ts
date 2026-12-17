@@ -542,11 +542,12 @@ export const DESKTOP_SIDEBAR_TITLE_WEIGHT_DEFAULT: DesktopSidebarTitleWeight =
  * a name `queryLocalFonts()` lists, and an empty one keeps the bundled
  * default.
  *
- * - Interface: menus, the sidebar, Settings and transcript prose, every
+ * - Interface: menus, the sidebar, Settings and transcript labels, every
  *   surface that reads `--font-sans`. Code, paths and the terminal keep
  *   `--font-mono`. Sizes come from the per-surface text-size axes.
- * - Editor: the markdown editors a prompt is written in. An empty family
- *   follows the interface font.
+ * - Editor: the markdown editors a prompt is written in, and transcript
+ *   prose through `--font-transcript`. An empty family follows the
+ *   interface font.
  *
  * Persisted flat in `[general.appearance]` as `interface_font`,
  * `interface_font_weight`, `interface_text_size`, `sidebar_title_weight`,

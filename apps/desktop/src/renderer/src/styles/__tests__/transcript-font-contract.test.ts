@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { appCss as css, firstCssRuleBody as ruleBody } from "./css-rule-body";
 
 /**
- * Locks how the editor font (Settings → General → Fonts → Editor font)
+ * Locks how the editor font (Settings → General → Appearance → Editor font)
  * reaches the transcript.
  *
  * Transcript prose used to inherit `--font-sans`, so the only font that
@@ -25,6 +25,8 @@ const NOT_PROSE = new Set([
   ".file-preview__code",
   ".file-preview__plain",
   ".queued-message-inspector",
+  // A writing surface: it reads --font-editor directly.
+  ".transcript-plan__feedback-input",
 ]);
 
 /** Innermost `selector { body }` rules, comments removed. */

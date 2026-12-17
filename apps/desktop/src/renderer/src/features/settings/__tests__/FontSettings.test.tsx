@@ -108,6 +108,12 @@ describe("Appearance fonts and text sizes", () => {
         .getByRole("radio", { name: "Bold" }),
     );
     expect(appearance.setFonts).toHaveBeenLastCalledWith({ editorWeight: "bold" });
+
+    fireEvent.click(
+      within(screen.getByRole("radiogroup", { name: "Sidebar title weight" }))
+        .getByRole("radio", { name: "Regular" }),
+    );
+    expect(appearance.setFonts).toHaveBeenLastCalledWith({ sidebarTitleWeight: "regular" });
   });
 
   it("groups each surface's font, weight and text size, with the preview under the editor's", async () => {
@@ -118,6 +124,7 @@ describe("Appearance fonts and text sizes", () => {
       "Interface font",
       "Interface weight",
       "Sidebar text size",
+      "Sidebar title weight",
       "Transcript text size",
       "Menu text size",
       "# Editor",
