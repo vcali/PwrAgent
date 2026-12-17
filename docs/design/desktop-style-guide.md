@@ -70,7 +70,7 @@ The renderer bundles both faces (`styles/fonts.css`), and the tokens in `styles/
 
 Read the stacks through `var(--font-sans)` and `var(--font-mono)`. See [UI-THEME.md](../UI-THEME.md) for why the sans is named `Geist Sans`.
 
-The operator can replace the sans with any installed family, and pick a separate editor family, under Settings → General → Appearance. Design against the default stack, and never hard-code a family: a rule that names one ignores that choice. Writing surfaces read `var(--font-editor)`. See [UI-THEME.md](../UI-THEME.md#operator-fonts).
+The operator can replace the sans with any installed family, and pick a separate editor family, under Settings → General → Appearance. Design against the default stack, and never hard-code a family: a rule that names one ignores that choice. Writing surfaces read `var(--font-editor)`; transcript prose (message text, plans, reviews, reasoning, question answers) reads `var(--font-transcript)`, which follows the editor family, while transcript labels and chrome stay on the sans. See [UI-THEME.md](../UI-THEME.md#operator-fonts).
 
 ### Type Scale
 
@@ -78,7 +78,7 @@ Use a restrained desktop scale:
 
 - App title / page title: `40px / 700`
 - Section title: `24px / 650`
-- Thread row primary text: `13px / 600` (user-adjustable ±2px via Settings → General → Appearance → Sidebar text size; directory labels ride 1px below the thread title)
+- Thread row primary text: `13px / 600` (user-adjustable ±2px via Settings → General → Appearance → Sidebar text size, and to regular via Sidebar title weight; read `--sidebar-title-weight`, never a literal 600; directory labels ride 1px below the thread title)
 - Body text: `14px / 400` (transcript body is user-adjustable ±2px via Settings → General → Appearance → Transcript text size; read `--transcript-text-size` in new transcript surfaces instead of hardcoding 14px)
 - Editor text: `14px / 400` (user-adjustable ±2px and to 600 via Settings → General → Appearance; read `--editor-text-size` and `--editor-font-weight`, and derive heights from the size rather than fixing them)
 - Menu, select-list and popover text: tuned per role, `10px`–`14px` (user-adjustable ±2px via Settings → General → Appearance → Menu text size; write `calc(12px + var(--menu-text-offset))` and add `--menu-row-offset` to row heights)

@@ -5,7 +5,10 @@ import {
   useState,
   type CSSProperties,
 } from "react";
-import type { DesktopFontWeight } from "@pwragent/shared/contracts/settings";
+import type {
+  DesktopFontWeight,
+  DesktopSidebarTitleWeight,
+} from "@pwragent/shared/contracts/settings";
 import { Select, type SelectOption } from "../../components/Select";
 import { cssFontFamilyString } from "../../lib/appearance";
 import {
@@ -33,6 +36,14 @@ const TEXT_SIZE_OPTIONS: Array<{
   { label: "M", value: "md" },
   { label: "L", value: "lg" },
   { label: "XL", value: "xl" },
+];
+
+const SIDEBAR_TITLE_WEIGHT_OPTIONS: Array<{
+  label: string;
+  value: DesktopSidebarTitleWeight;
+}> = [
+  { label: "Semibold", value: "semibold" },
+  { label: "Regular", value: "regular" },
 ];
 
 /* One field per text-size axis — a shared control so a radiogroup fix
@@ -311,7 +322,7 @@ export function InterfaceTypeFields(props: {
         layout="trailing"
         label="Interface font"
         searchKeywords={["typeface", "font family"]}
-        sub="Menus, the sidebar, Settings and transcript text. Code, paths and the terminal keep the monospace font."
+        sub="Menus, the sidebar, Settings and transcript labels. Code, paths and the terminal keep the monospace font."
         help={fontFieldHelp({
           installed,
           family: fonts.interfaceFamily,
@@ -353,6 +364,23 @@ export function InterfaceTypeFields(props: {
         onChange={(value) => {
           controller.setSidebarTextSize(value);
         }}
+      />
+      <SettingsField
+        layout="trailing"
+        label="Sidebar title weight"
+        searchKeywords={["bold", "font weight", "thread titles"]}
+        sub="Semibold sets thread and directory titles a step above the rest of the interface. Regular draws them at the weight of the text around them."
+        control={
+          // No pending tracker: the sidebar redraws on the click.
+          <SegmentedControl
+            label="Sidebar title weight"
+            options={SIDEBAR_TITLE_WEIGHT_OPTIONS}
+            value={fonts.sidebarTitleWeight}
+            onChange={(value) => {
+              controller.setFonts({ sidebarTitleWeight: value });
+            }}
+          />
+        }
       />
       <TextSizeField
         label="Transcript text size"
@@ -413,7 +441,7 @@ export function EditorTypeFields(props: {
         layout="trailing"
         label="Editor font"
         searchKeywords={["typeface", "font family", "composer"]}
-        sub="The reply box and the Star Map's compact composer, where you write to a thread."
+        sub="The reply box and the Star Map's compact composer, where you write to a thread, and the transcript's messages, plans and reasoning, where you read it."
         help={fontFieldHelp({
           installed,
           family: fonts.editorFamily,

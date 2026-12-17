@@ -71,6 +71,23 @@ describe("font weight tokens", () => {
     }
   });
 
+  it("draws sidebar titles semibold by default and regular on request", () => {
+    // Semibold is today's look and needs no attribute.
+    expect(ruleBody(":root")).toMatch(/--sidebar-title-weight:\s*600;/);
+    // Regular follows the interface's regular token, so interface bold
+    // still lifts it.
+    expect(ruleBody(':root[data-sidebar-title-weight="regular"]')).toMatch(
+      /--sidebar-title-weight:\s*var\(--font-weight-regular\);/,
+    );
+    // Thread titles, directory titles (which share the class) and the
+    // rename field that stands in for them all read the token.
+    for (const selector of [".thread-row__title", ".thread-row__rename-input"]) {
+      expect(ruleBody(selector), selector).toMatch(
+        /(^|\n)\s*font-weight:\s*var\(--sidebar-title-weight\);/,
+      );
+    }
+  });
+
   it("is read by the stylesheet it lives in", () => {
     expect(css).toContain("var(--font-weight-regular)");
     expect(css).toContain("var(--font-weight-medium)");

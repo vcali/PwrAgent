@@ -640,6 +640,16 @@ bootstrap as the theme:
   weight instead.
 - Read `--font-editor`, `--editor-text-size` and `--editor-font-weight` in
   any new surface the operator writes into.
+- Transcript prose reads `--font-transcript`, which is `var(--font-editor)`:
+  the editor family draws both the prompt being written and the thread
+  being read, and an unpicked editor family still follows the interface
+  font. Only the family follows; transcript size stays
+  `--transcript-text-size` and weight stays the interface's. Labels,
+  toggles and status lines in the transcript keep `--font-sans`, and code
+  keeps `--font-mono`. A new transcript body surface sets
+  `font-family: var(--font-transcript)` beside its
+  `--transcript-text-size`; `transcript-font-contract.test.ts` fails on one
+  that does not.
 - The interface text size (`<html data-interface-text>`) scales menus,
   select lists, context menus and popovers, not the control that opens one.
   Their sizes differ by role, so a menu keeps its tuned size and adds an
@@ -648,6 +658,13 @@ bootstrap as the theme:
   XL and never shrink below the 24px target-size floor. A new menu family
   joins the list in `menu-text-size-contract.test.ts`, which fails on a
   literal size or row height in a listed family.
+- Sidebar thread and directory titles read `--sidebar-title-weight`: 600 on
+  the bare `:root`, and `var(--font-weight-regular)` under
+  `<html data-sidebar-title-weight="regular">`. The control sits under
+  Settings → General → Appearance → Sidebar title weight, beside the
+  sidebar text size, but persists with the fonts as `sidebar_title_weight`
+  (written only when not semibold) so it rides the same first-paint
+  bootstrap.
 
 To prove which font drew a node, use CDP `CSS.getPlatformFontsForNode`. `document.fonts.check()` answers true for a family no face in the set matches.
 

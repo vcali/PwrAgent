@@ -23,6 +23,7 @@ const appearanceMocks = vi.hoisted(() => ({
       interfaceFamily: "",
       interfaceWeight: "regular" as const,
       interfaceTextSize: "md" as const,
+      sidebarTitleWeight: "semibold" as const,
       editorFamily: "",
       editorWeight: "regular" as const,
       editorTextSize: "md" as const,

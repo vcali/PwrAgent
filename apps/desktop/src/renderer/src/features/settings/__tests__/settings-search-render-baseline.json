@@ -88,6 +88,7 @@
     "Raise low-contrast terminal text",
     "Scheduled agent notices per thread",
     "Sidebar text size",
+    "Sidebar title weight",
     "Terminal position",
     "Theme",
     "Transcript text size"

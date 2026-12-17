@@ -341,6 +341,10 @@
      directly; directory labels derive from it (−1px) so the hierarchy
      holds at every notch. */
   --sidebar-title-size: 13px;
+  /* Thread and directory titles: semibold by default, a step above the
+     rest of the interface. Settings → General → Appearance → Sidebar
+     title weight moves it to regular (see the notch overrides below). */
+  --sidebar-title-weight: 600;
 
   /* Transcript body size — the second user-adjustable text-size axis
      (Settings → General → Appearance → Transcript text size). 14px is
@@ -365,6 +369,13 @@
      family follows the interface stack until the operator picks one, and
      14px / regular is the composer as it was tuned. */
   --font-editor: var(--font-sans);
+  /* Transcript prose (messages, plans, reviews, reasoning, questions) is
+     set in the editor's family, so the text a prompt is written in and the
+     text the thread reads back in match. It follows the interface stack
+     until the operator picks an editor font. Code keeps `--font-mono`;
+     transcript labels and chrome keep `--font-sans`. Size stays the
+     transcript axis, weight stays the interface's. */
+  --font-transcript: var(--font-editor);
   --editor-text-size: 14px;
   --editor-font-weight: 400;
 
@@ -2016,6 +2027,13 @@
 
 :root[data-sidebar-text="xl"] {
   --sidebar-title-size: 15px;
+}
+
+/* Sidebar title weight — "semibold" (600) lives on the bare :root; only
+   "regular" carries the attribute. It reads the regular token, so the
+   interface's Bold weight still lifts it to 600. */
+:root[data-sidebar-title-weight="regular"] {
+  --sidebar-title-weight: var(--font-weight-regular);
 }
 
 /* Transcript text-size notches — same contract as the sidebar axis:
@@ -9851,9 +9869,10 @@ button.stack-display__thread,
      can move it ±2px from Settings → General → Appearance (the old
      15px lives at the "XL" notch). Weight stays 600 at every notch:
      scaling weight with size made the large notches read as bold-on-
-     bold again. */
+     bold again. The weight itself is the operator's: semibold by default,
+     regular via `--sidebar-title-weight`. */
   font-size: var(--sidebar-title-size);
-  font-weight: 600;
+  font-weight: var(--sidebar-title-weight);
   line-height: 1.25;
 }
 
@@ -9894,7 +9913,7 @@ button.stack-display__thread,
   color: var(--text-primary);
   font: inherit;
   font-size: var(--sidebar-title-size);
-  font-weight: 600;
+  font-weight: var(--sidebar-title-weight);
   line-height: 1.25;
   outline: 1px solid var(--focus-ring);
   outline-offset: -2px;
@@ -39426,6 +39445,7 @@ button.thread-todos-panel__row-main:is(:hover, :focus-visible)
   margin: 8px 0 0;
   color: var(--text-secondary);
   font-size: var(--transcript-text-size);
+  font-family: var(--font-transcript);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
@@ -39724,6 +39744,7 @@ a.transcript-message__messaging-origin:focus-visible {
      inherits. Line-height stays relative so every notch keeps its
      rhythm. */
   font-size: var(--transcript-text-size);
+  font-family: var(--font-transcript);
   line-height: 1.6;
 }
 
@@ -47290,6 +47311,7 @@ div.composer-error-row__toggle {
 .transcript-plan__summary {
   color: var(--text-primary);
   font-size: var(--transcript-text-size);
+  font-family: var(--font-transcript);
   font-weight: 600;
   line-height: 1.4;
 }
@@ -47298,6 +47320,7 @@ div.composer-error-row__toggle {
   margin-top: 6px;
   color: var(--text-secondary);
   font-size: var(--transcript-text-size);
+  font-family: var(--font-transcript);
   line-height: 1.45;
 }
 
@@ -47352,6 +47375,7 @@ div.composer-error-row__toggle {
   min-width: 0;
   color: var(--text-primary);
   font-size: var(--transcript-text-size);
+  font-family: var(--font-transcript);
   line-height: 1.45;
   overflow-wrap: anywhere;
 }
@@ -47547,6 +47571,7 @@ div.composer-error-row__toggle {
   margin-top: 8px;
   color: var(--text-secondary);
   font-size: var(--transcript-text-size);
+  font-family: var(--font-transcript);
   line-height: 1.5;
 }
 
@@ -49259,6 +49284,7 @@ div.composer-error-row__toggle {
   margin: 0;
   color: var(--text-primary);
   font-size: var(--transcript-text-size);
+  font-family: var(--font-transcript);
   line-height: 1.5;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -49275,6 +49301,7 @@ div.composer-error-row__toggle {
   padding-left: 20px;
   color: var(--text-secondary);
   font-size: var(--transcript-text-size);
+  font-family: var(--font-transcript);
   line-height: 1.5;
 }
 
@@ -49346,6 +49373,7 @@ div.composer-error-row__toggle {
   align-items: center;
   gap: 8px;
   font-size: var(--transcript-text-size);
+  font-family: var(--font-transcript);
   font-weight: 650;
   line-height: 1.35;
   overflow-wrap: anywhere;
@@ -49855,6 +49883,7 @@ div.composer-error-row__toggle {
   gap: 8px;
   color: var(--text-secondary);
   font-size: calc(var(--transcript-text-size) - 1px);
+  font-family: var(--font-transcript);
   font-weight: var(--font-weight-regular);
   line-height: 1.45;
 }
@@ -78099,6 +78128,7 @@ button.usage-timeline__legend-item[aria-pressed="true"] { background: var(--bg-r
   margin: 0;
   color: var(--text-secondary);
   font-size: calc(var(--transcript-text-size) - 1.5px);
+  font-family: var(--font-transcript);
   line-height: 1.5;
 }
 
@@ -78243,6 +78273,7 @@ button.usage-timeline__legend-item[aria-pressed="true"] { background: var(--bg-r
   white-space: nowrap;
   color: var(--text-subtle);
   font-size: calc(var(--transcript-text-size) - 1.5px);
+  font-family: var(--font-transcript);
   font-weight: var(--font-weight-regular);
 }
 
@@ -78262,6 +78293,7 @@ button.usage-timeline__legend-item[aria-pressed="true"] { background: var(--bg-r
   background: color-mix(in srgb, var(--text-primary) 2.5%, transparent);
   color: var(--text-secondary);
   font-size: calc(var(--transcript-text-size) - 1px);
+  font-family: var(--font-transcript);
   line-height: var(--transcript-reasoning-line-height);
 }
 
@@ -78354,6 +78386,7 @@ button.usage-timeline__legend-item[aria-pressed="true"] { background: var(--bg-r
   margin: 0;
   color: var(--text-secondary);
   font-size: calc(var(--transcript-text-size) - 1.5px);
+  font-family: var(--font-transcript);
   line-height: 1.5;
 }
 
