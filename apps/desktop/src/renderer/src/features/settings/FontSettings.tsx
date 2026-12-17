@@ -322,7 +322,7 @@ export function InterfaceTypeFields(props: {
         layout="trailing"
         label="Interface font"
         searchKeywords={["typeface", "font family"]}
-        sub="Menus, the sidebar, Settings and transcript text. Code, paths and the terminal keep the monospace font."
+        sub="Menus, the sidebar, Settings and transcript labels. Code, paths and the terminal keep the monospace font."
         help={fontFieldHelp({
           installed,
           family: fonts.interfaceFamily,
@@ -441,7 +441,7 @@ export function EditorTypeFields(props: {
         layout="trailing"
         label="Editor font"
         searchKeywords={["typeface", "font family", "composer"]}
-        sub="The reply box and the Star Map's compact composer, where you write to a thread."
+        sub="The reply box and the Star Map's compact composer, where you write to a thread, and the transcript's messages, plans and reasoning, where you read it."
         help={fontFieldHelp({
           installed,
           family: fonts.editorFamily,
